@@ -33,14 +33,13 @@ attaches itself to whatever game mode your mission uses.
 
 ## Coming later
 
-Three more modules are built and running, and are not part of this release:
+Two more modules are built and running, and are not part of this release:
 
 - **Objectives** — placeable trigger and logic nodes: proximity, cone, line of
   sight, AND/OR/counter, recipes, objectives.
 - **AI** — shout, surrender, restrain and escort. Civilian behaviour, patrol
-  points, ambient actors.
-- **Dialogue** — conversations with any character in the game, gated on trust
-  and fear.
+  points, ambient actors. Conversations with any character in the game, gated on
+  trust and fear, are part of this module too.
 
 They are held back until they have had the same testing as these two. This wiki
 will grow a page for each when they ship.

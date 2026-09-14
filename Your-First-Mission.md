@@ -118,4 +118,3 @@ delete one, or take a manual save with a name you choose.
   place
 - the Objectives module, once it ships — the trigger and logic nodes
 - the AI module, once it ships — making prisoners of the people you find
-- the Dialogue module, once it ships — making them talk first

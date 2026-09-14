@@ -23,8 +23,8 @@ This release is two addons:
 Subscribe to both, then enable them for your scenario the same way as any other
 mod. On a dedicated server, list them in your server config.
 
-Three further modules — Objectives, AI and Dialogue — are built but held back
-until they have had the same testing. See [Home](Home).
+Two further modules — Objectives and AI — are built but held back until they
+have had the same testing. See [Home](Home).
 
 ## Nothing to place
 
