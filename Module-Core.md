@@ -64,7 +64,7 @@ appears both on the object in the world and full screen when you open it.
 **The event layer.** Publish and subscribe by name. Every publisher and
 subscriber registers itself at init, so a chain that can never fire gets
 reported at startup instead of being discovered in a session. See
-[Wiring Events](Wiring-Events).
+event wiring, once Objectives ships.
 
 **Tick and budget management.** Critical and cosmetic work run on separate
 intervals, so a mission with a lot of scripted props does not spend its frame on
@@ -125,7 +125,9 @@ Each check says what it measured and, on failure, what it would have cost a
 player. A check that cannot apply — because a needed system is not in the world
 — skips rather than failing.
 
-It runs by itself when a second player joins on another faction. Read the log.
+To run it: start the mission, connect a second peer with the Peer Tool, put the
+two on different factions, and read the log. See
+the development wiki.
 
 ## Known gaps
 

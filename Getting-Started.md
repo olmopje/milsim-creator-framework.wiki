@@ -13,19 +13,18 @@
 
 ## Loading the mod
 
-MCF publishes as separate addons, so you take only what your mission needs.
+This release is two addons:
 
-| Addon | Load it when |
+| Addon | What it is |
 |---|---|
-| **Milsim Creator Framework - Core** | Always. Everything else depends on it. |
-| **Milsim Creator Framework - Intelligence** | You want intel objects, the operations board or the map board. |
-| **Milsim Creator Framework - Objectives** | You want trigger and logic nodes. |
-| **Milsim Creator Framework - AI** | You want shouting, surrender, restraint and escorting. |
-| **Milsim Creator Framework - Dialogue** | You want conversations. |
+| **Milsim Creator Framework - Core** | The shared layer. Intelligence needs it. No gameplay of its own. |
+| **Milsim Creator Framework - Intelligence** | Intel objects, the operations board, the map board. |
 
-Subscribe to Core and whichever modules you want, then enable them for your
-scenario the same way as any other mod. On a dedicated server, list them in
-your server config.
+Subscribe to both, then enable them for your scenario the same way as any other
+mod. On a dedicated server, list them in your server config.
+
+Three further modules — Objectives, AI and Dialogue — are built but held back
+until they have had the same testing. See [Home](Home).
 
 ## Nothing to place
 
@@ -34,8 +33,8 @@ mode, on Conflict, on Combat Ops, or on somebody else's modded game mode. There
 is no MCF game mode to pick and nothing to drag into your world to switch it on.
 
 That leaves you free to add only the things your mission actually uses: an
-operations board where players will walk past it, intel objects where you want
-them found, trigger nodes where something should happen.
+operations board where players will walk past it, and intel objects where you
+want them found.
 
 ## Your first look
 
@@ -45,24 +44,23 @@ about half an hour.
 
 ## Read the log while you work
 
-Every part of MCF writes a line when it starts and another when it fires:
+Every part of MCF writes a line when it starts and another when it does
+something:
 
 ```
 [MCF] Core starting on game mode 'SCR_GameModeEditor'
-[MCF] ProximityTrigger init, radius=15 event=PointA
-[MCF] ProximityTrigger FIRED, publishing PointA
+[MCF] TaskStore loaded 5 task(s) from previous sessions
+[MCF] sent 4 task(s) to player 1 (US): t1, t2, t9, t10
 ```
 
-Reading those top to bottom is how you find where a chain stops. In practice
-the answer is nearly always a misspelled event name.
+Reading those top to bottom is how you find where something stops.
 
-Detection and logic run on the server only. If you are reading a client's log
-and seeing nothing, that is correct rather than broken.
+Anything that decides who may see what runs on the server only. If you are
+reading a client's log and seeing nothing, that is correct rather than broken.
 
 Those lines are also the most useful thing you can attach to a bug report.
 
 ## Next
 
 [Your First Mission](Your-First-Mission), or straight to a module:
-[Core](Module-Core), [Intelligence](Module-Intelligence),
-[Objectives](Module-Objectives), [AI](Module-AI), [Dialogue](Module-Dialogue).
+[Core](Module-Core), [Intelligence](Module-Intelligence).

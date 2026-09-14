@@ -18,35 +18,43 @@ five-paragraph format, gives it a place on the map, and hands it to the force.
 Someone accepts it, writes back what they intend to do, and the commander
 closes it when it is done.
 
-The rest of the framework is what makes that mean something: triggers and logic
-nodes that notice what players do, conversations with any character in the game
-gated on trust and fear, and the ability to shout at someone, take their
-weapon, restrain them and walk them somewhere.
+That is what MCF is for: making what a unit knows, and what it has been told to
+do, into things that exist in the world and can be lost.
 
 ## The modules
 
 | Module | What it gives you |
 |---|---|
-| [Core](Module-Core) | Storage that survives a restart, screens on world objects, the event layer. Everything else needs it. |
+| [Core](Module-Core) | Storage that survives a restart, screens on world objects, the event layer. Intelligence needs it. |
 | [Intelligence](Module-Intelligence) | Intel you can pick up and carry, the operations board, a map board, and the Game Master tools to author and manage it all. |
-| [Objectives](Module-Objectives) | The placeable trigger and logic nodes: proximity, cone, line of sight, AND/OR/counter, recipes, objectives. |
-| [AI](Module-AI) | Shout, surrender, restrain and escort. Civilian behaviour, patrol points, ambient actors. |
-| [Dialogue](Module-Dialogue) | Conversations with any character in the game, gated on trust and fear. |
 
-Load Core plus whichever modules your mission needs. Nothing has to be placed
-in the world to switch a module on — each one attaches itself to whatever game
-mode your mission uses.
+Load both. Nothing has to be placed in the world to switch them on — each
+attaches itself to whatever game mode your mission uses.
+
+## Coming later
+
+Three more modules are built and running, and are not part of this release:
+
+- **Objectives** — placeable trigger and logic nodes: proximity, cone, line of
+  sight, AND/OR/counter, recipes, objectives.
+- **AI** — shout, surrender, restrain and escort. Civilian behaviour, patrol
+  points, ambient actors.
+- **Dialogue** — conversations with any character in the game, gated on trust
+  and fear.
+
+They are held back until they have had the same testing as these two. This wiki
+will grow a page for each when they ship.
 
 ## Where to start
 
 Building a mission for the first time: [Getting Started](Getting-Started), then
 [Your First Mission](Your-First-Mission). That second page walks you from an
-empty world to something playable — a patrol finds a letter, carries it back, a
-commander turns it into an order, somebody accepts and completes it.
+empty world to something playable — a letter hidden in the world, carried back,
+logged, turned into an order, accepted and completed.
 
-Looking for one specific thing: go straight to the module page. Each has the
-same two halves — what you place and configure in the Workbench, and what you
-do with it in Game Master once the mission is running.
+Looking for one specific thing: go to the module page. Each has the same two
+halves — what you place and configure in the Workbench, and what you do with it
+in Game Master once the mission is running.
 
 ## About the state of things
 
@@ -70,8 +78,6 @@ What is still open, said plainly:
 - **Role restrictions resolve correctly but have never refused anything.**
 - **Dropped intel objects do not respawn after a restart.** The board record
   survives; the physical document does not.
-- **The restrained pose is empty.** Restraining works; the pose is a
-  placeholder, because Arma Reforger ships no surrender animation at all.
 
 ## Reporting something
 

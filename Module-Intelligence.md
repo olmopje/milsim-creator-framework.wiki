@@ -53,6 +53,16 @@ freehand drawing on top of it.
 
 A logic node with no mesh. It listens for an event and produces intel.
 
+> **Needs the Objectives module, which has not shipped yet.** Intel Source is
+> driven by an event, and nothing in this release publishes one. It is
+> documented here because it is part of Intelligence and will start working the
+> day Objectives is released.
+
+> **Needs the Objectives module, which has not shipped yet.** Intel Source is
+> driven by an event, and nothing in this release publishes one. It is
+> documented here because it is part of Intelligence and will start working the
+> day Objectives is released.
+
 | Setting | What it does |
 |---|---|
 | Triggered Event | The event name that sets it off |

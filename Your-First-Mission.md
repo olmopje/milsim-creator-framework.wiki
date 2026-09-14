@@ -5,7 +5,7 @@ back, a commander turns it into an order, and somebody accepts and completes it.
 It uses Core, Objectives and Intelligence. Half an hour, no scripting.
 
 If you only want to know what one node does, go to the
-[Node Reference](Node-Reference) instead.
+the node reference, once Objectives ships instead.
 
 ## Before you start
 
@@ -87,42 +87,7 @@ report's heading already filled in.
 That chain — something in the world, carried by a player, logged, turned into an
 order, accepted, completed — is the whole framework in one line.
 
-## 5. Make a trigger produce the intel instead
-
-Placing intel by hand means you decide before the mission what players will
-find. The Intel Source component moves that decision into the mission.
-
-1. Place an **Intel Source** node.
-2. Set **Triggered Event** to a name you will use, say `DeskReached`.
-3. Set the mode:
-   - **DROP** spawns a physical object someone has to find and carry back.
-     Nothing reaches the force until they do.
-   - **SIGNAL** files the report on a faction's board immediately. This one
-     needs a faction key — intel with no side goes to everyone, which is rarely
-     what a radio intercept means.
-4. Place a **Proximity Trigger** on the officer's desk. Set its radius, and set
-   its **Triggered Event** to the same `DeskReached`.
-
-Walk into the trigger. The intel appears.
-
-Nothing points at anything else here. The two nodes are connected because you
-typed the same word into both. [Wiring Events](Wiring-Events) explains why that
-is the design and what it buys you.
-
-## 6. Give the players something to walk into
-
-Now add the rest of a mission with the same pattern:
-
-- A **Cone Detection Trigger** on a guard, so getting spotted publishes
-  `Spotted`.
-- A **Logic Node** in AND mode listening for `DeskReached` and `LetterLogged`,
-  publishing `PhaseTwo`.
-- A **Text Line** listening for `PhaseTwo`, showing a message to one faction.
-- An **Objective** listening for `PhaseTwo`, so the players see progress.
-
-All of those are in the [Node Reference](Node-Reference), with every field.
-
-## 7. Watch it work
+## 5. Watch it work
 
 Read the log:
 
@@ -135,7 +100,7 @@ Read the log:
 If a chain stops, the log shows where. A node that never fires nearly always has
 a misspelled event name — see [Troubleshooting](Troubleshooting).
 
-## 8. Clean up between runs
+## 6. Clean up between runs
 
 Right-click the board and choose **Mission data**. That screen lists everything
 the server is holding — taskings, intel reports, device profiles — with a count
@@ -151,6 +116,6 @@ delete one, or take a manual save with a name you choose.
 
 - [Intelligence](Module-Intelligence) — every intel and tasking feature in one
   place
-- [Objectives](Module-Objectives) — the trigger and logic nodes
-- [AI](Module-AI) — making prisoners of the people you find
-- [Dialogue](Module-Dialogue) — making them talk first
+- the Objectives module, once it ships — the trigger and logic nodes
+- the AI module, once it ships — making prisoners of the people you find
+- the Dialogue module, once it ships — making them talk first

@@ -2,45 +2,6 @@
 
 Ordered roughly by how often each one actually happens.
 
-## A node never fires
-
-**Check the event name first.** `VillageAlerted` and `villageAlerted` are
-different events and nothing warns you loudly. MCF does check half of this at
-mission start:
-
-```
-(W): [MCF] event "VilageAlerted" is never published, but is expected by
-     MCF_Obj_LogicComponent (output 'Alarm', AND input 1)
-```
-
-It only catches listeners with no publisher. A publisher nothing listens for is
-not reported, because that is often deliberate.
-
-**Then read the trace.** Every node logs on init and on fire:
-
-```
-[MCF] ProximityTrigger init, radius=15 event=PointA
-[MCF] ProximityTrigger FIRED, publishing PointA
-[MCF] Logic AND state: 1=true 2=false 3=false 4=false
-```
-
-Reading top to bottom shows where the chain stops. That `Logic AND state` line is
-the most useful one in the framework — it names which inputs have arrived and
-which you are still waiting on.
-
-**If the node does not appear in the log at all**, it is not in the world, or you
-are reading a client's log. Detection and logic run on the server only.
-
-## A node is missing from the Game Master browser
-
-MCF nodes are **System**-type entities, listed alongside Restriction Zone and
-Spawn Point rather than with props or characters. They have no mesh.
-
-If one genuinely will not appear, the cause has historically been prefab
-metadata rather than script: a `.et.meta` whose GUID has drifted out of sync with
-the `.et` file's own internal ID. Workbench resolves resource GUIDs from the
-`.meta`, not from the prefab content.
-
 ## "No properties" when I edit an MCF node in Game Master
 
 Script `[Attribute(...)]` fields are **prefab data**. Game Master's properties
@@ -86,13 +47,6 @@ Mode Setup**, then add the MCF components to the GameMode entity it created.
 ## The dedicated server dies with "Unable to start replication"
 
 Local Host is holding UDP 2001. Stop it before starting the dedicated server.
-
-## The Workbench crashed when I restrained someone
-
-That was mounting a large animation graph as a loiter attachment, and it is
-fixed — the pose fields default to empty. If you have filled them in yourself,
-that is the cause. Vanilla's own officer loiter graph is 475 bytes; the narrative
-graph is 23 KB and crashes natively.
 
 ## Escape closes my play session instead of my menu
 
