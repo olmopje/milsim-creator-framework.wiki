@@ -42,6 +42,7 @@ These appear on the objects that carry the matching component:
 | Row | On what |
 |---|---|
 | Read range, fade distance, refresh rate, sharpness | Anything with a screen |
+| Object size | Anything with a screen |
 | Lid open | Laptops |
 | Secured, break-in difficulty | Anything with a lock |
 | Markers, marker size, grid | The map board |

@@ -4,10 +4,10 @@ A mission framework for Arma Reforger, for co-op groups who want to author a
 story live in Game Master instead of scripting one beforehand. It does not
 depend on Scenario Framework, Ci5 or GME.
 
-> **Not on the Workshop yet.** MCF is at version 0.0.1 and is being tested on a
-> private server before it goes public. This wiki is here so the documentation
-> is ready when the mod is. [Getting Started](Getting-Started) says how to load
-> it once it is published.
+> **It is on the Workshop, and it is early.** Search for *Milsim Creator
+> Framework*; there are two entries and you need both. Expect rough edges and
+> expect things to change between versions.
+> [Getting Started](Getting-Started) has the loading instructions.
 
 ## What it does
 

@@ -1,8 +1,8 @@
 # Getting Started
 
-> **MCF is not on the Workshop yet.** Version 0.0.1 is being tested on a
-> private server first. This page describes how it will work once it is
-> published; until then there is nothing to subscribe to.
+> **Early release.** MCF is on the Workshop and under active development.
+> Things change between versions, and a mission built on one version is worth
+> re-checking after an update.
 
 ## What you need
 

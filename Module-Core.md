@@ -83,7 +83,7 @@ MCF_Core_Log.SetEnabled(false);
 
 ### Screen tuning
 
-Every MCF object that draws a screen picks up four rows in the properties panel:
+Every MCF object that draws a screen picks up five rows in the properties panel:
 
 | Setting | What it does |
 |---|---|
@@ -91,9 +91,17 @@ Every MCF object that draws a screen picks up four rows in the properties panel:
 | Fade distance | Where it starts fading out |
 | Refresh rate | How often it redraws |
 | Sharpness | Render resolution of the surface |
+| Object size | How big the object itself is, 25 % to 600 % |
 
 Turn the refresh rate down on anything that is not changing. A board full of
 static text does not need to redraw every frame.
+
+**Object size** is the odd one out: it changes the object rather than the
+picture on it. A board on a table and a board covering a briefing wall are the
+same prop at two settings, and 100 % is the model's own size. The collision is
+rescaled with it, so a large one is still something you walk around rather than
+through — worth checking when you make one very big, because a board you can
+stand inside is a board somebody will stand inside.
 
 ### Mission data
 

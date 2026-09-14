@@ -46,8 +46,27 @@ You can write the text in the prefab, but you almost never want to — see
 
 ### The map board
 
-A live map on a table, using the game's own map rendering. Markers, a grid, and
-freehand drawing on top of it.
+A live map on a table or a wall, using the game's own map rendering. Markers, a
+grid, and freehand drawing on top of it.
+
+**Everyone sees the same map, one person moves it.** Walk up and take **Control
+map**: the map opens full screen with the game's own panning, zooming, markers
+and right-click menu, and the board in the room follows you while you work.
+Close it with **CLOSE BOARD** on the paper, or with Escape where your bindings
+reach it. There is a grid readout under the cross so you can call a square out
+loud while you move.
+
+Detail follows the zoom the way it does on your own map: zoomed out you get the
+island and the coastline, zoomed in you get roads, buildings and place names.
+
+**What travels between machines is the centre and how much world to show, in
+metres** — never a zoom in pixels. Two people looking at one board from windows
+of different sizes therefore see the same ground, not the same number of
+pixels.
+
+Freehand drawing belongs to the mission rather than to the board: it shows on
+every board in every room, on the commander's own map, and on the map of
+somebody who joins an hour later. The server holds it.
 
 ### Intel Source
 
@@ -130,6 +149,7 @@ Intel objects pick up these rows in the properties panel:
 | Setting | On what |
 |---|---|
 | Read range, fade, refresh rate, sharpness | Anything with a screen |
+| Object size | Anything with a screen |
 | Lid open | Laptops |
 | Secured, difficulty | Anything with a lock |
 | Markers, marker size, grid | The map board |
