@@ -110,6 +110,12 @@ The lock lives in its own component beside the carrier rather than inside it. If
 you do not want any of it, leave the component off and the object reads
 normally.
 
+## Making your own
+
+Everything above is components bolted to a mesh, and they will bolt to yours.
+If you want to turn a model into a device of your own — a desktop PC, a radio
+set, a wall terminal — see [Building a Device](Building-a-Device).
+
 ---
 
 # In Game Master

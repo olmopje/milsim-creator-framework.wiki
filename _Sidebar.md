@@ -12,6 +12,10 @@
 - [Intelligence](Module-Intelligence)
 - [AI](Module-AI)
 
+**Making your own**
+
+- [Building a Device](Building-a-Device)
+
 **Reference**
 
 - [Settings Reference](Settings-Reference)
