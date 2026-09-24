@@ -10,7 +10,9 @@
 
 - [Core](Module-Core)
 - [Intelligence](Module-Intelligence)
+- [AI](Module-AI)
 
 **Reference**
 
+- [Settings Reference](Settings-Reference)
 - [Troubleshooting](Troubleshooting)

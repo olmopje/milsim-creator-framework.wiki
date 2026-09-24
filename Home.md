@@ -5,8 +5,9 @@ story live in Game Master instead of scripting one beforehand. It does not
 depend on Scenario Framework, Ci5 or GME.
 
 > **It is on the Workshop, and it is early.** Search for *Milsim Creator
-> Framework*; there are two entries and you need both. Expect rough edges and
-> expect things to change between versions.
+> Framework*; there are three entries and you want Core plus whichever of the
+> other two you are using. Expect rough edges and expect things to change
+> between versions.
 > [Getting Started](Getting-Started) has the loading instructions.
 
 ## What it does
@@ -27,22 +28,20 @@ do, into things that exist in the world and can be lost.
 |---|---|
 | [Core](Module-Core) | Storage that survives a restart, screens on world objects, the event layer. Intelligence needs it. |
 | [Intelligence](Module-Intelligence) | Intel you can pick up and carry, the operations board, a map board, and the Game Master tools to author and manage it all. |
+| [AI](Module-AI) | Shout at people and watch them decide. Restrain, escort and drive prisoners somewhere. Conversations with any character, gated on trust and fear. |
 
-Load both. Nothing has to be placed in the world to switch them on — each
+Core is a dependency; load it with either of the others. Nothing has to be placed in the world to switch them on — each
 attaches itself to whatever game mode your mission uses.
 
 ## Coming later
 
-Two more modules are built and running, and are not part of this release:
+One more module is built and running and is not part of this release:
 
 - **Objectives** — placeable trigger and logic nodes: proximity, cone, line of
   sight, AND/OR/counter, recipes, objectives.
-- **AI** — shout, surrender, restrain and escort. Civilian behaviour, patrol
-  points, ambient actors. Conversations with any character in the game, gated on
-  trust and fear, are part of this module too.
 
-They are held back until they have had the same testing as these two. This wiki
-will grow a page for each when they ship.
+It is held back until it has had the same testing as the others. This wiki will
+grow a page for it when it ships.
 
 ## Where to start
 
@@ -62,10 +61,12 @@ session with connected players, not just compiled. That is a real distinction
 in Enfusion: a replication fault compiles perfectly and only fails when a
 second player is there.
 
-There is an automated test suite that runs inside a live session with two
-players on two factions. It currently passes 16 of 17 checks. The one that
-fails is a device profile not reaching the second client within 16 seconds,
-which is a streaming problem rather than a logic one.
+There is an automated test suite that runs inside a live session. The half that
+needs nobody connected runs as the world comes up and currently passes all 41
+of its checks. The other half waits for two players on two factions and is run
+by hand; the last time it went round, one check failed — a device profile not
+reaching the second client within 16 seconds, which is a streaming problem
+rather than a logic one.
 
 What is still open, said plainly:
 
@@ -75,6 +76,8 @@ What is still open, said plainly:
 - **Late join has not been tested.** A client arriving into a mission that
   already has authored intel should work and has never been watched.
 - **Role restrictions resolve correctly but have never refused anything.**
+- **The AI module's village layer is alpha and ships switched off.** See the
+  [AI](Module-AI) page.
 - **Dropped intel objects do not respawn after a restart.** The board record
   survives; the physical document does not.
 
