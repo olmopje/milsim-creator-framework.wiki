@@ -51,6 +51,8 @@ These appear on the objects that carry the matching component:
 | Open permissions | The operations board |
 | Accepted orders in HUD | The operations board |
 | Show closed orders | The operations board |
+| A section commander accepts for his section | The operations board |
+| Orders carry over to the next mission | The operations board |
 | Source mode, fire once | Intel Source |
 
 If a row is missing from an object you expect it on, see

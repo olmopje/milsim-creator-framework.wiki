@@ -158,6 +158,8 @@ Intel objects pick up these rows in the properties panel:
 | Open permissions | The operations board |
 | Accepted orders in HUD | The operations board |
 | Show closed orders | The operations board |
+| A section commander accepts for his section | The operations board |
+| Orders carry over to the next mission | The operations board |
 | Source mode, fire once | Intel Source nodes |
 
 ## The board in play
@@ -203,6 +205,38 @@ own words, what you intend to do, and it goes back to the commander before you
 move. **AMEND** reopens the text. **COMPLETE**, **CANCEL** and **DELETE** do
 what they say.
 
+### Who an order is handed to
+
+**ACCEPT** hands the order to the man who pressed it. If he is leading a squad,
+and **a section commander accepts for his section** is on — it is, by default —
+it goes to everybody standing in that squad instead. One commander posts one
+order, a section commander picks it up, and his men have it on their map
+without anybody relaying anything.
+
+Turn it off and every order is personal. That is what a unit tasking
+individuals rather than sections wants, and it is how MCF behaved before the
+setting existed. Anybody who is not leading a squad accepts for himself either
+way.
+
+**An order remembers men, not squads.** It is written down against each man's
+own account rather than against the squad he was standing in, and that is
+deliberate: squads get rebuilt constantly, and an order tied to "2nd Section"
+would follow whoever happens to be in 2nd Section an hour later. Tied to the
+men, it follows the men — they keep it through a reshuffle, a disconnect and a
+restart.
+
+That is right for most units and wrong for some, which is the other setting.
+**Orders carry over to the next mission** is on by default: the board comes
+back after a restart and so does the job each man was on. Turn it off and every
+mission starts with all orders back on the wall, unassigned, for the new
+sections to pick up. Use that if your squads are not the same people every
+week, because otherwise last week's orders arrive with the men rather than with
+the job.
+
+This one is about missions, not about reconnects. Somebody who drops out and
+comes back during a running mission always gets his orders back, whichever way
+it is set.
+
 ### In Arma's own task list
 
 If accepted orders in HUD is on, an accepted order also appears in Arma
@@ -213,6 +247,27 @@ The board is the paperwork — five paragraphs, a state, an author, a back brief
 a record that outlives the session. The task system is the HUD entry and the
 marker. Nothing writes back from the task system into the board; if the two ever
 disagree the board is right and the mirror gets rebuilt from it.
+
+An Arma task is an entity, and entities do not survive a restart, so the HUD
+half is always rebuilt from the board when a player connects. The board half is
+what is actually stored. That rebuild is what makes the list behave sensibly
+when somebody was not there to watch it change:
+
+| What happened while you were away | What you find when you get back |
+|---|---|
+| The order was deleted | Nothing. It is off the board and out of your list. |
+| The order was completed, cancelled or failed | It is in your list, marked closed — the same as if you had watched it happen. |
+| The server restarted while you were carrying it | You have it back. |
+| The server restarted, and it had been closed before that | It stays on the board as a record and does not come back into your list. |
+
+The last two are one rule seen from two sides. A closed order comes back to
+your list only if it was closed during the mission you are rejoining. The board
+remembers every order forever, and a task list that fills up with last week's
+finished jobs on every login is its own kind of broken.
+
+Deleting is the hard way out, and it is meant to be: an order that was deleted
+was deleted for a reason, so it leaves no trace on anybody. Completing it
+leaves the record.
 
 ### The wall board
 
@@ -278,17 +333,23 @@ Taskings and intel survive a server restart. The store writes to `$profile:`
 through `FileIO` rather than the engine's world or session saves, so a mod
 update cannot wipe a running campaign.
 
+Who accepted what survives with them, unless **orders carry over to the next
+mission** is switched off on the board — see **Who an order is handed to**
+above.
+
+Board settings survive too. What a Game Master set on an operations board, a
+map board, a laptop lid or an intel source is written down against that object
+and put back when the server comes up, so a mission does not have to be
+re-configured every night.
+
 Dropped intel objects do not respawn after a restart. The board record survives;
 the physical document in the world does not.
 
 ## Known gaps
 
-- **A commander cannot delegate.** ACCEPT is the only route from published to
-  assigned. Squad membership, and with it delegation to a group, belongs to the
-  commander module that is coming.
-- **A GROUP-assigned task is only visible to its author**, for the same reason —
-  group membership cannot be resolved yet, and withholding is safer than
-  over-sharing.
+- **A commander still cannot push an order at somebody.** ACCEPT is the only
+  route from published to assigned. A section commander accepting for his
+  section is as close as it gets.
 - **Late join** has not been watched.
 - **Dropped intel does not respawn.**
 - **MAP view** is a reserved slot and draws nothing.

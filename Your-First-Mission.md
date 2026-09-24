@@ -31,6 +31,8 @@ write anything.
 | Open permissions | On means the rank check above is ignored. |
 | Accepted orders in HUD | Whether an accepted order also shows in Arma's own task list. |
 | Show closed orders | Whether finished orders stay on the wall board or come off. |
+| A section commander accepts for his section | On, a squad leader who accepts an order accepts it for everybody in his squad. |
+| Orders carry over to the next mission | On, an order somebody accepted is still theirs after a restart. Off, every mission starts with all orders back on the wall. |
 
 Open permissions is **off** by default, so the rank check is live. For a first
 mission, before you have ranks sorted out, turn it on — otherwise the board will
