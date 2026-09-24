@@ -51,7 +51,7 @@ These appear on the objects that carry the matching component:
 | Open permissions | The operations board |
 | Accepted orders in HUD | The operations board |
 | Show closed orders | The operations board |
-| A section commander accepts for his section | The operations board |
+| A group leader accepts for his group | The operations board |
 | Orders carry over to the next mission | The operations board |
 | Source mode, fire once | Intel Source |
 

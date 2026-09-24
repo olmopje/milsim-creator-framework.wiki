@@ -69,9 +69,9 @@ which is a streaming problem rather than a logic one.
 
 What is still open, said plainly:
 
-- **A commander cannot delegate an order.** Accepting a job yourself is the
-  only way an order gets assigned. Until that changes the board is a
-  noticeboard rather than a chain of command.
+- **A commander cannot push an order at somebody.** Accepting a job is still
+  the only route from published to assigned. A group leader accepting for his
+  whole group is as close as it gets, and that much works.
 - **Late join has not been tested.** A client arriving into a mission that
   already has authored intel should work and has never been watched.
 - **Role restrictions resolve correctly but have never refused anything.**

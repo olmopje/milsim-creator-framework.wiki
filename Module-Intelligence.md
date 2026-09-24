@@ -158,7 +158,7 @@ Intel objects pick up these rows in the properties panel:
 | Open permissions | The operations board |
 | Accepted orders in HUD | The operations board |
 | Show closed orders | The operations board |
-| A section commander accepts for his section | The operations board |
+| A group leader accepts for his group | The operations board |
 | Orders carry over to the next mission | The operations board |
 | Source mode, fire once | Intel Source nodes |
 
@@ -207,29 +207,31 @@ what they say.
 
 ### Who an order is handed to
 
-**ACCEPT** hands the order to the man who pressed it. If he is leading a squad,
-and **a section commander accepts for his section** is on — it is, by default —
-it goes to everybody standing in that squad instead. One commander posts one
-order, a section commander picks it up, and his men have it on their map
-without anybody relaying anything.
+**ACCEPT** hands the order to the man who pressed it. If he is leading a group,
+and **a group leader accepts for his group** is on — it is, by default — it
+goes to everybody in that group instead. One commander posts one order, a group
+leader picks it up, and his men have it on their map without anybody relaying
+anything.
 
 Turn it off and every order is personal. That is what a unit tasking
-individuals rather than sections wants, and it is how MCF behaved before the
-setting existed. Anybody who is not leading a squad accepts for himself either
+individuals rather than groups wants, and it is how MCF behaved before the
+setting existed. Anybody who is not leading a group accepts for himself either
 way.
 
-**An order remembers men, not squads.** It is written down against each man's
-own account rather than against the squad he was standing in, and that is
-deliberate: squads get rebuilt constantly, and an order tied to "2nd Section"
-would follow whoever happens to be in 2nd Section an hour later. Tied to the
-men, it follows the men — they keep it through a reshuffle, a disconnect and a
-restart.
+**An order remembers men, not groups.** It is written down against each man's
+own account rather than against the group he was standing in, and that is
+deliberate: groups get rebuilt constantly, and an order tied to Bravo would
+follow whoever happens to be in Bravo an hour later. Tied to the men, it
+follows the men — they keep it through a reshuffle, a disconnect and a restart.
+
+"Group" here is the game's own group — the one the Groups menu shows. MCF does
+not keep a second idea of who is with whom.
 
 That is right for most units and wrong for some, which is the other setting.
 **Orders carry over to the next mission** is on by default: the board comes
 back after a restart and so does the job each man was on. Turn it off and every
 mission starts with all orders back on the wall, unassigned, for the new
-sections to pick up. Use that if your squads are not the same people every
+groups to pick up. Use that if your groups are not the same people every
 week, because otherwise last week's orders arrive with the men rather than with
 the job.
 
@@ -280,7 +282,7 @@ every order a mission ever had stops being a board.
 
 ### Who may do what
 
-The **who may write orders** setting is a rank threshold: everyone, squad leader
+The **who may write orders** setting is a rank threshold: everyone, group leader
 and up, or commander only. **Open permissions** overrides it and lets everyone
 do everything.
 
@@ -348,8 +350,8 @@ the physical document in the world does not.
 ## Known gaps
 
 - **A commander still cannot push an order at somebody.** ACCEPT is the only
-  route from published to assigned. A section commander accepting for his
-  section is as close as it gets.
+  route from published to assigned. A group leader accepting for his
+  group is as close as it gets.
 - **Late join** has not been watched.
 - **Dropped intel does not respawn.**
 - **MAP view** is a reserved slot and draws nothing.
