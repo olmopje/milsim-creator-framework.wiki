@@ -5,8 +5,9 @@ document. It shows inside the message or mail it belongs to, it turns up in the
 device's **Photos** app on its own, and a player can click it to open it full
 screen.
 
-This page is the whole job, start to finish. It takes about five minutes the
-first time.
+Three steps, about five minutes the first time. There is no text editing and
+nothing to strip out -- if you have done this before and remember a step with
+Notepad in it, that step is gone.
 
 > **Why it is not simply pasting an image link.** Arma cannot load a picture
 > from a web address -- the engine refuses. So MCF goes round the back: you
@@ -18,7 +19,7 @@ first time.
 
 ## What you need
 
-- Your picture as a **JPEG**, not too large -- see [Size](#size).
+- Your picture as a **JPEG** -- see [Size and quality](#size-and-quality).
 - Somewhere on the internet to put a text file. **GitHub** is free and is what
   this page uses. Anything else that serves a file works too; see
   [Somewhere other than GitHub](#somewhere-other-than-github).
@@ -26,34 +27,17 @@ first time.
 ## Step 1 -- turn the picture into text
 
 Go to **<https://base64.guru/converter/encode/image>**, choose your file, press
-**Encode**, and copy the result.
+**Encode**, and **download the result** as a `.txt`.
 
-> **If the result starts with `data:image/jpeg;base64,`** -- delete that bit, up
-> to and including the comma. Only the long block of letters, numbers, `+` and
-> `/` should be left. Leaving the prefix in is the most common reason a picture
-> never appears.
+That is the whole step. If the output begins `data:image/jpeg;base64,` you can
+leave it exactly as it is -- MCF recognises that header and steps over it. You
+do not have to open the file, and you do not have to add anything to it.
 
-## Step 2 -- make the text file
-
-Open Notepad. Put `MCFIMG` on the first line, paste the long block under it, and
-put `MCFIMG` on a line at the end:
-
-```
-MCFIMG
-iVBORw0KGgoAAAANSUhEUgAA... (thousands of characters)
-MCFIMG
-```
-
-Save it as `truck.txt`, or whatever you want to call it.
-
-Those two `MCFIMG` lines are markers saying where the picture starts and stops,
-so the game can tell your picture apart from anything else the page sends back.
-
-## Step 3 -- put it on GitHub
+## Step 2 -- put it on GitHub
 
 1. On <https://github.com>, press **New repository**. Call it anything --
    `mission-pictures` will do. Set it to **Public**. Create it.
-2. **Add file -> Upload files**, drag `truck.txt` in, and **Commit changes**.
+2. **Add file -> Upload files**, drag your `.txt` in, and **Commit changes**.
 3. Click the file in the list, then press the **Raw** button at the top right.
 4. Copy the address out of your browser's address bar. It looks like this:
 
@@ -69,32 +53,40 @@ That address is your link. Two things decide whether it works:
 - The repository has to be **Public**. A private one answers "not found" to
   every player.
 
-## Step 4 -- paste it into the game
+## Step 3 -- paste it into the game
 
 In Game Master, open the phone or laptop, go to the message, mail or note the
-picture belongs to, and press **EXTRAS** -- on the laptop it is the same button
-in the window's own toolbar.
+picture belongs to, and press **EXTRAS** -- on the laptop it is the picture
+button in the window's own toolbar.
 
-One row there says **Picture**. Open it, paste your link, apply -- and the
+There is one row, called **Picture**. Open it, paste your link, apply -- and the
 picture is there.
 
 The field is titled *Picture -- raw link to the .txt*, and that title is the
 whole test. If what you are about to paste is the address of the converter
-website, or a `github.com` page, it is the wrong one. Go back to step 3.
+website, or a `github.com` page, it is the wrong one. Go back to step 2.
 
 Mission makers can put the same link in a device profile instead, in
 `MCF_DeviceProfiles.conf`, so every phone built from that profile carries it.
 
-## Size
+## Size and quality
 
-Keep the file under roughly **120 kB of picture**, which is about 160 000
-characters of text. Larger than that and MCF refuses it.
+**Up to about 3 MB of picture**, which is more than a phone screen or a full
+screen photograph will ever need. Two things are worth knowing:
 
-What costs the time is not the download, it is rebuilding the image: a small
-photo is done in a few milliseconds, and one at the limit takes under a second.
-Resize before you encode anyway -- a phone screen in game is a few hundred
-pixels across, so about **1000 pixels wide** is already more than anybody will
-see. Any image editor, or a free resizer on the web, will do it.
+**JPEG, not PNG.** The same map as a PNG was 2.0 MB and as a JPEG at quality 90
+was 307 kB -- seven times smaller, at full resolution, and you cannot tell them
+apart on a screen in game. PNG is the wrong format for a photograph or a map;
+save it as JPEG and the size question mostly disappears.
+
+**A big one takes a moment to appear, and that is all it does.** The picture is
+rebuilt a slice at a time, a few milliseconds per frame, so nothing stutters
+however large it is. Measured: a 409 kB photograph at 1800x1049 was on screen
+a third of a second after it arrived; the largest MCF accepts takes a couple of
+seconds. Each player only ever waits once, because it is then cached.
+
+So resize for how it will be looked at, not to stay under a limit. Around
+**1800 pixels wide** is plenty for something a player opens full screen.
 
 ## Changing a picture later
 
@@ -126,18 +118,13 @@ reach it.
 - **Every player fetches it themselves.** Someone whose connection cannot reach
   the host sees the message without the picture -- which reads as a photo that
   has not loaded yet, not as an error.
-- **The prefix.** See the warning in step 1. It is almost always that.
 - **The address of the converter, rather than of your file.** Easily done: you
-  have just been on base64.guru, and that address is the one in your clipboard
-  history. The page answers the game with `200 OK` and a hundred thousand
-  characters of HTML, so from the outside the fetch looks like it worked.
-- **The link.** Open it in a browser. You should see nothing but `MCFIMG`, a
-  wall of characters, and `MCFIMG`. If you see a web page, you have a
-  `github.com` link where you want a `raw.githubusercontent.com` one.
+  have just been on base64.guru, and that address is the one in your clipboard.
+  The page answers the game with `200 OK` and a hundred thousand characters of
+  HTML, so from the outside the fetch looks like it worked.
+- **The link.** Open it in a browser. You should see nothing but a wall of
+  letters and numbers. If you see a web page, you have a `github.com` link where
+  you want a `raw.githubusercontent.com` one.
 - **The log.** Every step writes an `[MCF]` line saying what it fetched, how
   many characters came back, and whether it decoded. Those lines usually name
   the problem outright.
-
-> **Made a picture before 26 September 2026 and only ever saw a strip of it?**
-> That was the mod, not your file. Nothing over about 6 kB ever actually reached
-> the screen. Your `.txt` needs no changes -- update MCF.
