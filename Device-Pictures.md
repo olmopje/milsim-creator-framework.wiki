@@ -75,9 +75,12 @@ In Game Master, open the phone or laptop, go to the message, mail or note the
 picture belongs to, and press **EXTRAS** -- on the laptop it is the same button
 in the window's own toolbar.
 
-Two rows there say **Picture (addon)** and **Picture (url)**. Paste your link
-into either one; MCF recognises a web address on sight and does the right thing
-with it. Apply, and the picture appears.
+One row there says **Picture**. Open it, paste your link, apply -- and the
+picture is there.
+
+The field is titled *Picture -- raw link to the .txt*, and that title is the
+whole test. If what you are about to paste is the address of the converter
+website, or a `github.com` page, it is the wrong one. Go back to step 3.
 
 Mission makers can put the same link in a device profile instead, in
 `MCF_DeviceProfiles.conf`, so every phone built from that profile carries it.
@@ -124,6 +127,10 @@ reach it.
   the host sees the message without the picture -- which reads as a photo that
   has not loaded yet, not as an error.
 - **The prefix.** See the warning in step 1. It is almost always that.
+- **The address of the converter, rather than of your file.** Easily done: you
+  have just been on base64.guru, and that address is the one in your clipboard
+  history. The page answers the game with `200 OK` and a hundred thousand
+  characters of HTML, so from the outside the fetch looks like it worked.
 - **The link.** Open it in a browser. You should see nothing but `MCFIMG`, a
   wall of characters, and `MCFIMG`. If you see a web page, you have a
   `github.com` link where you want a `raw.githubusercontent.com` one.

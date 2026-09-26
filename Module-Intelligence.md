@@ -183,10 +183,14 @@ actually lives in — a photo attached to a mail is in Photos too. Nothing is
 copied; Photos is a view. Deleting the mail takes the photograph with it, which
 is the honest behaviour.
 
-The picture can be an image shipped in an addon, or a link fetched by each
-player when they open the device. **[Pictures on a device](Device-Pictures)** is
-the step-by-step for the second one — it is five minutes with a free converter
-and a GitHub repository, and it is the route most missions use.
+Attaching one is a single field. Open the item, press **EXTRAS**, and the row
+called **Picture** takes a link that each player fetches when they open the
+device. **[Pictures on a device](Device-Pictures)** is the step-by-step — five
+minutes with a free converter and a GitHub repository.
+
+A picture shipped inside an addon works too, and a device profile in a config
+can set one, but there is no row for it: two fields both called Picture is a
+choice nobody can make without already knowing which kind their address is.
 
 ### Attribute rows
 
