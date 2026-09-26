@@ -148,6 +148,46 @@ and which are marked new.
 A profile is per object. Editing one phone does not change another phone with
 the same prefab.
 
+**You write on the screen the player reads.** A conversation is authored as a
+conversation, not as a title, a date and one grey box. Open the device in Game
+Master and every app is editable where it stands:
+
+| App | What you get |
+|---|---|
+| Messages | The thread itself, with a compose row along the bottom. A button flips between **THEM** and **ME**, type the line, **SEND**. |
+| Mail | The letter, with the from, date, subject and body each in their own box on the card. One **SAVE**. |
+| Contacts | The card, with name, number and note in their own boxes. |
+| Notes, files, and the rest | The plain fields, as before. |
+
+**Correcting one message.** Hover a message in the thread and it lights up;
+click it and that line drops into the compose box with its own side already
+chosen, so fixing a typo cannot silently move a message to the other person.
+SEND becomes SAVE, and a **DROP** button appears next to it to delete just that
+line. Players never see any of this — the controls exist only for a Game Master.
+
+**The laptop works exactly the same way**, in each window rather than on one
+screen. Anything learned on one device applies to the other.
+
+**The toolbar** at the bottom is **NEW**, **EXTRAS** and **DELETE**, and it
+changes with the screen: on a list, NEW adds an item and the middle button
+renames the device; on an open item, EXTRAS reaches the item's other settings
+and DELETE removes it.
+
+### Photographs on a device
+
+Any message, mail or note can carry a photograph. It draws in the item itself,
+and a player can click it to open it full screen over everything else.
+
+Every picture on a device also turns up in its **Photos** app, whichever app it
+actually lives in — a photo attached to a mail is in Photos too. Nothing is
+copied; Photos is a view. Deleting the mail takes the photograph with it, which
+is the honest behaviour.
+
+The picture can be an image shipped in an addon, or a link fetched by each
+player when they open the device. **[Pictures on a device](Device-Pictures)** is
+the step-by-step for the second one — it is five minutes with a free converter
+and a GitHub repository, and it is the route most missions use.
+
 ### Attribute rows
 
 Intel objects pick up these rows in the properties panel:

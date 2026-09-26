@@ -6,13 +6,8 @@ hunting.
 
 | Where | What it is for | Examples |
 |---|---|---|
-| **The world attributes** | Settings for the whole mission | How hard everything presses, how far a shout carries, whether people give up at all |
-| **The properties panel** | Settings on one placed object | How far a trigger reaches, how frightened this man starts out, how close you have to stand to a board |
+| **The properties panel** | Settings on one placed object | How far a trigger reaches, how frightened a civilian starts out, how close you have to stand to a board |
 | **The operations board** | The mission's live state | Writing an order, entering a report, turning a report into an order |
-
-The first two are the same vanilla attribute system. The difference is what is
-selected: with nothing selected you are editing the mission, with something
-selected you are editing that thing.
 
 ## Why there are two kinds of editing
 
@@ -37,38 +32,28 @@ vanilla context actions:
 | Screen | On what | What it does |
 |---|---|---|
 | **Edit intel** | Any intel object | Writes the pages a document or device carries |
-| **Edit device** | Phones and laptops | The apps and the messages inside them |
-| **Edit person** | Any character | His name, where he lives and works, and what he says — the conversation editor |
+| **Edit device** | Phones and laptops | The apps and the messages inside them, written on the screen the player reads -- a conversation as a conversation, a letter as a letter |
 | **Mission data** | The operations board | Inspects, edits and deletes everything the server has stored, and manages save games |
 
-## The rows MCF adds
+## The attribute rows MCF adds
 
-Eighty of them: forty-three for the mission, thirty-seven that belong to one
-object. Every one is listed with what it does, what it accepts and what it
-starts at on the **[Settings Reference](Settings-Reference)** page, which is
-generated from the same file the panel is built from — including the tasking
-rows this section used to list by hand.
+These appear on the objects that carry the matching component:
 
-To find your way around them, the name of each row starts with the group it
-belongs to:
-
-| Tag | Where it is | What it covers |
-|---|---|---|
-| `[Preset]` `[Switch]` | Mission | Turning systems on and off, and setting everything at once |
-| `[Giving up]` `[Aiming]` `[Shouting]` `[Wearing down]` | Mission | The surrender model |
-| `[Differences]` `[Overall]` | Mission | How much people vary, and four multipliers over the lot |
-| `[Faces]` | Mission | Which expression goes with which state |
-| `[Testing]` | Mission | One diagnostic switch that logs what the rifle sees |
-| `[Village - ALPHA]` | Mission | The unfinished living-village layer, off by default |
-| `[Person]` | A character | Trust, fear, conversations, captive state, and this man's own tuning |
-| `[Screen]` | Anything with a screen | Read range, fade, refresh rate, sharpness, object size |
-| `[Device]` `[Laptop]` | Devices | Locked, break-in difficulty, lid open |
-| `[Map board]` `[Orders]` | The boards | Markers, grid, who may write, who accepts, what carries over |
-| `[Trigger]` `[Intel source]` `[Place marker]` | Placed nodes | Radius, fires once, mode, what stands here |
-
-The tag names the group, not the module it came from — a change made because
-the old tags said where we keep our source files, which tells you nothing about
-what a setting does.
+| Row | On what |
+|---|---|
+| Read range, fade distance, refresh rate, sharpness | Anything with a screen |
+| Object size | Anything with a screen |
+| Lid open | Laptops |
+| Secured, break-in difficulty | Anything with a lock |
+| Markers, marker size, grid | The map board |
+| Board use range | The operations board |
+| Who may write orders | The operations board |
+| Open permissions | The operations board |
+| Accepted orders in HUD | The operations board |
+| Show closed orders | The operations board |
+| A group leader accepts for his group | The operations board |
+| Orders carry over to the next mission | The operations board |
+| Source mode, fire once | Intel Source |
 
 If a row is missing from an object you expect it on, see
 [Troubleshooting](Troubleshooting) — usually the attribute is registered but the
@@ -80,6 +65,4 @@ Each module page has its own Game Master half with the detail:
 
 - [Intelligence](Module-Intelligence) — intel authoring, the board, mission data,
   saves
-- [AI](Module-AI) — shouting, surrender, escorting prisoners, and writing
-  conversations
 - [Core](Module-Core) — screen tuning and the self test

@@ -12,6 +12,10 @@
 - [Intelligence](Module-Intelligence)
 - [AI](Module-AI)
 
+**Guides**
+
+- [Pictures on a device](Device-Pictures)
+
 **Making your own**
 
 - [Building a Device](Building-a-Device)
