@@ -19,6 +19,7 @@
 **Making your own**
 
 - [Adding an Intel Object](Adding-an-Intel-Object)
+- [Drawing on the map board](Drawing-on-the-Map-Board)
 
 **Reference**
 
