@@ -62,10 +62,19 @@ MCF_Map_BoardOverlay.Register(new MyMod_BoardPainter());
 That is the whole hookup. Every board in the mission now calls your painter,
 and boards placed later pick it up on their own.
 
-### 3. Depend on MCF Intelligence
+### 3. Ship it as a compatibility addon
 
-Your mod needs MCF Intelligence in its dependencies, the same as any other
-addon you build on. MCF does not need to know anything about yours.
+Enforce has no optional references: code that names `MCF_Map_BoardPainter`
+only compiles when MCF is loaded. So do not put the painter in your own mod
+and do not make your mod depend on MCF.
+
+Put it in a small addon of its own -- your mod plus MCF Intelligence as its
+two dependencies, and nothing in it but the painter and the `Register` call.
+People who run both install that; everybody else is unaffected, and neither
+mod carries the other.
+
+If MCF later moves the hook, that addon is the only thing that needs a new
+version.
 
 ## What the brush gives you
 
