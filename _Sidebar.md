@@ -18,7 +18,7 @@
 
 **Making your own**
 
-- [Building a Device](Building-a-Device)
+- [Adding an Intel Object](Adding-an-Intel-Object)
 
 **Reference**
 

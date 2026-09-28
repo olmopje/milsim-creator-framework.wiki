@@ -114,7 +114,7 @@ normally.
 
 Everything above is components bolted to a mesh, and they will bolt to yours.
 If you want to turn a model into a device of your own — a desktop PC, a radio
-set, a wall terminal — see [Building a Device](Building-a-Device).
+set, a wall terminal — see [Adding an intel object](Adding-an-Intel-Object).
 
 ---
 
