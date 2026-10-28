@@ -98,9 +98,31 @@ remembers what was already said.
 
 ### Writing one
 
-The editor is one screen. Down the left, the steps. In the middle, what he says
-at each one. On the right, what you can say back, and under each reply what it
-requires and what it changes.
+The editor is one screen, read left to right.
+
+Down the **left** is the person himself: who he is, where he belongs, and who he
+knows. Those are the facts a line can ask for, and they stay in front of you
+while you write the line that uses them.
+
+In the **middle** is the conversation: the steps he can be at, and under them
+the replies to the step you have picked. Each step says how many replies it has
+and where they lead, so you can see the shape without opening every one. A step
+that no reply leads to says so, because otherwise it reads correctly, saves, and
+is simply never shown to anybody.
+
+On the **right** is whatever you have selected: what he says at that step, then
+the reply -- what you say, where it leads, and two groups under it. *Only if*
+decides whether the reply is offered at all; *and then* is what picking it does.
+Nothing is folded away behind a button, because a reply that quietly needs trust
+40 is the thing you want to notice.
+
+Every list in the screen shows three rows and a **MORE** row that says what is
+waiting. The buildings near somebody carry the village they are in and a bearing
+from him -- `House in Montignac 3 NE` -- so twelve houses are twelve places you
+can tell apart rather than twelve rows saying "House".
+
+A sentence longer than its box is repeated underneath it, wrapped, so you can
+read the whole of what the player will hear.
 
 A line can name things the person actually **is** rather than things you typed:
 
