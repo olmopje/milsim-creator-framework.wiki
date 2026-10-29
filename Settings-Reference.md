@@ -292,8 +292,8 @@ nearest sensible one, with a `[MCF-ID] settings:` warning in the log.
 | **`profile`** | `milsim`: one character per player. `rp`: several characters per player. | `milsim`, `rp` | `milsim` |
 | **`maxCharacterSlots`** | How many characters a player may have. `0` means the profile's default: 1 for milsim, 3 for rp. Milsim is always 1. | 0 – 8 | `0` |
 | **`changeWhere`** | Where a player may change his character: on the deploy screens, at a personnel office, or only through the Game Master. There is no office to place yet, so use `deploy` or `gm`. | `deploy`, `office`, `gm` | `deploy` |
-| **`changeFace`** | Whether a player may change his face later. | `true`, `false` | `true` |
-| **`changeVoice`** | Whether a player may change his voice later. | `true`, `false` | `true` |
+| **`changeFace`** | Whether a player may change his face after his character is made. Off: the face is chosen once. | `true`, `false` | `false` |
+| **`changeVoice`** | Whether a player may change his voice after his character is made. Off: the voice is chosen once. | `true`, `false` | `false` |
 | **`changeName`** | Whether a player may change his name after he first set it. | `true`, `false` | `false` |
 | **`changeCooldownHours`** | Hours between two changes of one character. `0` is no waiting time. | 0 – 8760 | `0` |
 | **`deployFlow`** | `identity`: Identity's own screens (character, then squad and kit) replace the game's welcome screen and side and squad choice; the deploy map stays for the spawn point. `vanilla`: the game's own screens, with the character screen over them and CHARACTER and KIT buttons on the deploy map — for a unit that keeps another deploy mod. | `identity`, `vanilla` | `identity` |
