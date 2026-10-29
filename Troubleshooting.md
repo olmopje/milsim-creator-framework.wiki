@@ -26,14 +26,6 @@ an `RplProp`. A broadcast reaches whoever is connected at that moment; a player
 who joins later, or who streams the object in later, permanently sees the old
 value.
 
-## Text appears for everyone when I set an Audience
-
-**FACTION and PLAYER are plumbed but unproven.** GROUP is not implemented at all
-and deliberately falls back to everyone with a warning, rather than silently
-hiding messages. Recipe steps (`PLAY_TEXT_LINE:`) always go to everyone — the
-step syntax has no room for an audience, so use a Text Line node when a line
-needs one.
-
 ## The game crashes when a player opens the map
 
 The Game Mode Setup wizard generates a MapEntity with empty map texture fields.

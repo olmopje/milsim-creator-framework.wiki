@@ -13,18 +13,23 @@
 
 ## Loading the mod
 
-This release is two addons:
+This release is three addons:
 
 | Addon | What it is |
 |---|---|
-| **Milsim Creator Framework - Core** | The shared layer. Intelligence needs it. No gameplay of its own. |
+| **Milsim Creator Framework - Core** | The shared layer. Every other module needs it. No gameplay of its own. |
 | **Milsim Creator Framework - Intelligence** | Intel objects, the operations board, the map board. |
+| **Milsim Creator Framework - AI** | Shouting, surrender, prisoners and conversations. |
 
-Subscribe to both, then enable them for your scenario the same way as any other
-mod. On a dedicated server, list them in your server config.
+Subscribe to Core and the modules you want, then enable them for your scenario
+the same way as any other mod. On a dedicated server, list them in your server
+config. Core always comes first; the modules after it, in any order.
 
-Two further modules — Objectives and AI — are built but held back until they
-have had the same testing. See [Home](Home).
+Keep all MCF addons on their newest version together. They are released as a
+set, and a module can need something that only the newest Core has.
+
+One further module, Objectives, is built but held back until it has had the
+same testing. See [Home](Home).
 
 ## Nothing to place
 
@@ -63,4 +68,4 @@ Those lines are also the most useful thing you can attach to a bug report.
 ## Next
 
 [Your First Mission](Your-First-Mission), or straight to a module:
-[Core](Module-Core), [Intelligence](Module-Intelligence).
+[Core](Module-Core), [Intelligence](Module-Intelligence), [AI](Module-AI).

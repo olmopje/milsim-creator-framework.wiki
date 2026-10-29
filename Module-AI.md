@@ -21,9 +21,10 @@ uses. There is no AI node in the entity browser. You will see this in the log:
 [MCF] Dialogue attaching to game mode 'SCR_GameModeEditor'
 ```
 
-The parts you *can* place are optional and few: a safe fallback point, an
-event-to-waypoint relay, a waypoint animation, a simple mover. They are on the
-[Node Reference](Node-Reference) page.
+The parts you *can* place are optional and few: a safe fallback point, and the
+waypoints and work points the village layer uses (see
+[The alpha layer](#the-alpha-layer)). They are in the module's `Prefabs`
+folder.
 
 ### Giving people something to say
 

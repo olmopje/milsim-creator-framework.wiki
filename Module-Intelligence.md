@@ -77,11 +77,6 @@ A logic node with no mesh. It listens for an event and produces intel.
 > documented here because it is part of Intelligence and will start working the
 > day Objectives is released.
 
-> **Needs the Objectives module, which has not shipped yet.** Intel Source is
-> driven by an event, and nothing in this release publishes one. It is
-> documented here because it is part of Intelligence and will start working the
-> day Objectives is released.
-
 | Setting | What it does |
 |---|---|
 | Triggered Event | The event name that sets it off |
@@ -202,7 +197,7 @@ Intel objects pick up these rows in the properties panel:
 | Object size | Anything with a screen |
 | Lid open | Laptops |
 | Secured, difficulty | Anything with a lock |
-| Markers, marker size, grid | The map board |
+| Markers, only markers placed at a board, marker size, grid | The map board |
 | Board use range | The operations board |
 | Who may write orders | The operations board |
 | Open permissions | The operations board |

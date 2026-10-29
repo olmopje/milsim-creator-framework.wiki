@@ -18,7 +18,7 @@ There is no Core node in the entity browser and nothing to drag into a world.
 
 It works through a modded `SCR_BaseGameMode` rather than a prefab override, so
 it does not fight with other mods that touch the same game mode. Intelligence
-and Dialogue attach the same way.
+and AI attach the same way.
 
 One piece cannot work like that: the tick source has to be driven by frames,
 and frames need an entity. Core spawns a small systems entity for it — unless
@@ -118,8 +118,8 @@ MCF carries a test suite that runs inside a live session with real
 connected players. That is deliberate — the faults worth catching in Enfusion
 are replication faults, and those do not reproduce in a single-player editor.
 
-It arms itself when the mission starts and waits for two players on two
-factions:
+When the checks are loaded, it arms itself as the mission starts and waits
+for two players on two factions:
 
 ```
 [MCF] SELFTEST armed -- waiting for 2 player(s)
@@ -133,9 +133,9 @@ Each check says what it measured and, on failure, what it would have cost a
 player. A check that cannot apply — because a needed system is not in the world
 — skips rather than failing.
 
-To run it: start the mission, connect a second peer with the Peer Tool, put the
-two on different factions, and read the log. See
-the development wiki.
+Core holds the runner; the checks themselves live in a development addon that
+is not part of the Workshop release. On a normal server nothing arms and none
+of these lines appear.
 
 ## Known gaps
 

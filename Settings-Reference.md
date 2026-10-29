@@ -1,7 +1,7 @@
 # Settings reference
 
 Every row MCF adds to the Game Master properties panel, what it does, what it
-will accept and what it starts at. Eighty of them.
+will accept and what it starts at. Seventy-nine of them.
 
 Generated from `MCF_Core/Configs/Editor/MCF_EditorAttributes.conf`, which is
 the file the panel is actually built from — so if a row here disagrees with
@@ -20,8 +20,8 @@ the world attributes, and find the **Milsim Framework** section. Forty-three
 rows.
 
 *Object settings* belong to one thing and appear only while that thing is
-selected. Click a person, a laptop, a board, a trigger, and its rows are in the
-properties panel with everything else. Thirty-seven rows.
+selected. Click a person, a laptop, a board, and its rows are in the
+properties panel with everything else. Thirty-six rows.
 
 **The tag in front of the name is the group, not the module.** `[Shouting]`,
 `[Person]`, `[Map board]`. It used to name the addon the code lived in, which
@@ -147,7 +147,7 @@ with **Preset**, then argue with the individual numbers.
 
 # Object settings
 
-Thirty-seven rows that appear when the thing they belong to is selected. There
+Thirty-six rows that appear when the thing they belong to is selected. There
 is nothing to switch on: put an MCF prop or any character in the world and its
 rows are there.
 
@@ -173,13 +173,6 @@ than replacing them.
 | **How fast he recovers** | Against what the mission says. Below zero leaves it to the mission. 0 is a man who never gets his nerve back once it is gone. | -1 – 5 | — |
 | **How frightening things are to him** | Against what the mission says. Below zero leaves it to the mission. 0 is a man nothing frightens. | -1 – 5 | — |
 | **How much his trust moves** | Against what the mission says. Below zero leaves it to the mission. 0 is a man whose mind will not change about you. | -1 – 5 | — |
-
-### Trigger
-
-| Setting | What it does | Range | Default |
-|---|---|---|---|
-| **Detection radius** | Detection radius in metres for this MCF proximity trigger. | 5 – 500 m | — |
-| **Fires once** | If enabled, this trigger only fires once. If disabled, it fires again each time an entity re-enters after leaving range. | on / off | — |
 
 ### Device
 
@@ -209,6 +202,7 @@ than replacing them.
 | Setting | What it does | Range | Default |
 |---|---|---|---|
 | **Draw markers** | Whether the planning board draws markers on the map at all. | on / off | — |
+| **Only markers placed at a board** | Leaves out markers people placed on their own maps, so the board shows what was put up at a board or by the Game Master. A military symbol counts as personal wherever it was placed. | on / off | — |
 | **Marker size** | How big markers are drawn close up. They shrink towards the prefab's far size as the viewer walks away. | 1 – 60 | — |
 | **Draw the grid** | Whether the planning board draws its map grid and the letters and numbers down its edges. | on / off | — |
 | **How close you must stand** | How close a player has to stand to file intel at this operations board. | 1 – 50 m | — |

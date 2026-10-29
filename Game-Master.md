@@ -6,7 +6,7 @@ hunting.
 
 | Where | What it is for | Examples |
 |---|---|---|
-| **The properties panel** | Settings on one placed object | How far a trigger reaches, how frightened a civilian starts out, how close you have to stand to a board |
+| **The properties panel** | Settings on one placed object | How frightened a civilian starts out, whether a laptop is locked, how close you have to stand to a board |
 | **The operations board** | The mission's live state | Writing an order, entering a report, turning a report into an order |
 
 ## Why there are two kinds of editing
@@ -33,6 +33,7 @@ vanilla context actions:
 |---|---|---|
 | **Edit intel** | Any intel object | Writes the pages a document or device carries |
 | **Edit device** | Phones and laptops | The apps and the messages inside them, written on the screen the player reads -- a conversation as a conversation, a letter as a letter |
+| **Edit person** | Any character | Gives a person a conversation and writes it -- see [AI](Module-AI) |
 | **Mission data** | The operations board | Inspects, edits and deletes everything the server has stored, and manages save games |
 
 ## The attribute rows MCF adds
@@ -45,7 +46,7 @@ These appear on the objects that carry the matching component:
 | Object size | Anything with a screen |
 | Lid open | Laptops |
 | Secured, break-in difficulty | Anything with a lock |
-| Markers, marker size, grid | The map board |
+| Markers, only markers placed at a board, marker size, grid | The map board |
 | Board use range | The operations board |
 | Who may write orders | The operations board |
 | Open permissions | The operations board |
@@ -65,4 +66,5 @@ Each module page has its own Game Master half with the detail:
 
 - [Intelligence](Module-Intelligence) — intel authoring, the board, mission data,
   saves
+- [AI](Module-AI) — shouting, surrender, prisoners and conversations
 - [Core](Module-Core) — screen tuning and the self test

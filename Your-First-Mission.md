@@ -2,10 +2,7 @@
 
 This builds a small mission end to end: a patrol finds a letter, carries it
 back, a commander turns it into an order, and somebody accepts and completes it.
-It uses Core, Objectives and Intelligence. Half an hour, no scripting.
-
-If you only want to know what one node does, go to the
-the node reference, once Objectives ships instead.
+It uses Core and Intelligence. Half an hour, no scripting.
 
 ## Before you start
 
@@ -94,13 +91,13 @@ order, accepted, completed — is the whole framework in one line.
 Read the log:
 
 ```
-[MCF] ProximityTrigger init, radius=15 event=DeskReached
-[MCF] ProximityTrigger FIRED, publishing DeskReached
-[MCF] IntelSource DROP spawned at ...
+[MCF] TaskStore loaded 1 task(s) from previous sessions
+[MCF] sent 1 task(s) to player 2 (US): t1
+[MCF] sent 1 intel record(s) to player 2 (US): ...
 ```
 
-If a chain stops, the log shows where. A node that never fires nearly always has
-a misspelled event name — see [Troubleshooting](Troubleshooting).
+If something does not show up for a player, the log shows where it stopped —
+see [Troubleshooting](Troubleshooting).
 
 ## 6. Clean up between runs
 
@@ -118,5 +115,6 @@ delete one, or take a manual save with a name you choose.
 
 - [Intelligence](Module-Intelligence) — every intel and tasking feature in one
   place
+- [AI](Module-AI) — making prisoners of the people you find, and talking to
+  them
 - the Objectives module, once it ships — the trigger and logic nodes
-- the AI module, once it ships — making prisoners of the people you find
