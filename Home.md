@@ -5,8 +5,8 @@ story live in Game Master instead of scripting one beforehand. It does not
 depend on Scenario Framework, Ci5 or GME.
 
 > **It is on the Workshop, and it is early.** Search for *Milsim Creator
-> Framework*; there are three entries and you want Core plus whichever of the
-> other two you are using. Expect rough edges and expect things to change
+> Framework*; there are four entries and you want Core plus whichever of the
+> others you are using. Expect rough edges and expect things to change
 > between versions.
 > [Getting Started](Getting-Started) has the loading instructions.
 
@@ -29,8 +29,13 @@ do, into things that exist in the world and can be lost.
 | [Core](Module-Core) | Storage that survives a restart, screens on world objects, the event layer. Intelligence needs it. |
 | [Intelligence](Module-Intelligence) | Intel you can pick up and carry, the operations board, a map board, and the Game Master tools to author and manage it all. |
 | [AI](Module-AI) | Shout at people and watch them decide. Restrain, escort and drive prisoners somewhere. Conversations with any character, gated on trust and fear. |
+| [Identity](Module-Identity) | A character that stays yours: name, face, voice, papers and a service record. Squads, roles and role kits set up by the Game Master, a kit editor that only offers allowed items, and setups you can save and reuse. |
 
-Core is a dependency; load it with either of the others. Nothing has to be placed in the world to switch them on — each
+Identity can work with an optional [website](Website) for your unit, where
+players see their characters and stats and Game Masters edit squads and item
+rules.
+
+Core is a dependency; load it with any of the others. Nothing has to be placed in the world to switch them on — each
 attaches itself to whatever game mode your mission uses.
 
 ## Coming later
@@ -78,6 +83,8 @@ What is still open, said plainly:
 - **Role restrictions resolve correctly but have never refused anything.**
 - **The AI module's village layer is alpha and ships switched off.** See the
   [AI](Module-AI) page.
+- **Identity and the website are new.** They work and are being played, but
+  have had less testing than the rest. See [Identity](Module-Identity).
 - **Dropped intel objects do not respawn after a restart.** The board record
   survives; the physical document does not.
 

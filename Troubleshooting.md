@@ -86,6 +86,78 @@ have different numbers of pixels. A different `widthM` means the view has not
 replicated yet; `set=false` on both means nobody has ever moved that board, and
 each machine is showing the middle of the world on its own.
 
+## Identity: no Game Master button on the character screen
+
+The button only shows on a scenario that has a Game Master editor. On a first
+join it can take a moment to appear, because the editor arrives just after the
+screen opens.
+
+## Identity: the Game Master button asks for a password
+
+You are not logged in as an admin on this server yet. Type the server's admin
+password — the same one you would type after `#login` in chat. The server
+checks it, not MCF, and opens the editor once it accepts. If nothing opens,
+the password was not accepted; try `#login <password>` in chat to see the
+server's own answer.
+
+## Identity: MCF Setup is not in the right-click menu
+
+It is only shown to someone with Game Master rights. If you have them and it
+is still missing, check that Core and Identity are both on their newest
+version — the menu entry is listed in Core, so an old Core does not have it.
+
+## Identity: an item is missing in the kit editor
+
+The kit editor only offers items the item rules allow. Look at the rules in
+**MCF Setup > Item rules**: a role's rules come first, then its squad's, then
+the server's.
+
+## Identity: I cannot type with a controller
+
+Typing needs a keyboard. Point at the box with the right stick, press A, and
+type on the keyboard.
+
+## Identity: a change in settings.json does nothing
+
+Restart the server — the file is read when it starts. Then look for
+`[MCF-ID] settings:` lines in the log: a value that is not allowed is replaced
+and named there. A file that cannot be read at all, for example after a typo
+in the JSON, is replaced by the defaults, so keep a copy before you edit it.
+
+## The website does not get anything
+
+1. **Both lines filled in?** `backendUrl` and `backendKey` in
+   `$profile:MCF/identity/settings.json` must both be set, and the address must
+   start with `http://` or `https://`. Restart the game server after changing
+   them.
+2. **Read the log.** At start the server writes
+   `[MCF-ID] website: true (url '...', key ...)`. `false` means one of the two
+   lines is empty. Warnings with `website:` in them name the problem: an
+   address that is not http(s), a refused key, a site that cannot be reached.
+3. **The key.** The site shows a server's key only once. If it is lost, an
+   admin can make a **New key** for that server on the Admin page — the old one
+   stops working at once — and you put the new one in `backendKey`.
+4. **The game server must reach the site.** The site never calls the game
+   server; the game server calls the site. A firewall on the game server's side
+   that blocks outgoing connections stops everything.
+
+## The website shows changes late, or not at all
+
+The game server asks the site for changes when it starts and every two minutes.
+**SYNC NOW** on the **Sync** tab of MCF Setup asks at once.
+
+Squads changed on the site go into the **draft**. Players only get them after
+**MAKE LIVE** in game, or when *make live now* was ticked on the site.
+
+If the same thing was changed on both sides, the site keeps the game's version
+aside as a **conflict**. Decide on the site's Sync page: take the game's, or
+keep the site's.
+
+## The website shows odd item names
+
+A dedicated server cannot always translate item names. Open **MCF Setup** in
+game once as Game Master: your game sends the proper names to the site.
+
 ## Turning the trace off
 
 It is on by default because the framework is young enough that you want it. For a

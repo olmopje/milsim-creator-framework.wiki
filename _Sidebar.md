@@ -11,10 +11,12 @@
 - [Core](Module-Core)
 - [Intelligence](Module-Intelligence)
 - [AI](Module-AI)
+- [Identity](Module-Identity)
 
 **Guides**
 
 - [Pictures on a device](Device-Pictures)
+- [The website](Website)
 
 **Making your own**
 

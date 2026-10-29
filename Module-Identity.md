@@ -230,14 +230,14 @@ If you want a scenario to start with a fixed setup, add
 
 | Setting | What it does |
 |---|---|
-| Character screen, Squad choice, Role choice, Kit editor | The four parts, on or off. |
-| Preset file | A preset carried inside an addon. Copy a saved preset folder into your addon and pick its `identity.json` here. Then the scenario brings its setup to every server. |
-| Preset name | Or the name of a preset saved on this server. Used when no preset file is picked. |
-| Preset every start | Apply the preset on every start, throwing away what the Game Master changed. Off: only when the scenario has no setup of its own yet. |
+| Character Screen, Squad Select, Role Select, Kit Editor | The four parts, on or off. |
+| Preset File | A preset carried inside an addon. Copy a saved preset folder into your addon and pick its `identity.json` here. Then the scenario brings its setup to every server. |
+| Preset Name | Or the name of a preset saved on this server. Used when no preset file is picked. |
+| Preset Every Start | Apply the preset on every start, throwing away what the Game Master changed. Off: only when the scenario has no setup of its own yet. |
 
 The order is: Identity's own defaults, then this component, then whatever the
 Game Master changed in play. Once a Game Master has changed something, that
-wins — unless **Preset every start** is ticked.
+wins — unless **Preset Every Start** is ticked.
 
 ---
 

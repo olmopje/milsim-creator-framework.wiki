@@ -8,6 +8,7 @@ hunting.
 |---|---|---|
 | **The properties panel** | Settings on one placed object | How frightened a civilian starts out, whether a laptop is locked, how close you have to stand to a board |
 | **The operations board** | The mission's live state | Writing an order, entering a report, turning a report into an order |
+| **MCF Setup** | How the scenario runs for players (Identity) | Which parts of the deploy players go through, which items they may carry, squads and roles, saved presets |
 
 ## Why there are two kinds of editing
 
@@ -33,8 +34,16 @@ vanilla context actions:
 |---|---|---|
 | **Edit intel** | Any intel object | Writes the pages a document or device carries |
 | **Edit device** | Phones and laptops | The apps and the messages inside them, written on the screen the player reads -- a conversation as a conversation, a letter as a letter |
+| **MCF Setup** | Anywhere, also empty ground | Identity's setup: parts on and off, item rules, squads and roles, presets, website sync. The squad board is one click from it -- see [Identity](Module-Identity) |
 | **Edit person** | Any character | Gives a person a conversation and writes it -- see [AI](Module-AI) |
 | **Mission data** | The operations board | Inspects, edits and deletes everything the server has stored, and manages save games |
+
+## Becoming Game Master from the Identity screens
+
+With [Identity](Module-Identity) loaded, the character screen and the squad and
+kit screen have a **Game Master** button (or hold **Y**). If you are not
+logged in as an admin yet, it asks for the server's admin password first —
+the same as typing `#login` and the password in chat.
 
 ## The attribute rows MCF adds
 
@@ -67,4 +76,6 @@ Each module page has its own Game Master half with the detail:
 - [Intelligence](Module-Intelligence) — intel authoring, the board, mission data,
   saves
 - [AI](Module-AI) — shouting, surrender, prisoners and conversations
+- [Identity](Module-Identity) — MCF Setup, the squad board, squads, roles and
+  role kits
 - [Core](Module-Core) — screen tuning and the self test

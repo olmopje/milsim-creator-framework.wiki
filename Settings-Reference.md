@@ -7,6 +7,9 @@ Generated from `MCF_Core/Configs/Editor/MCF_EditorAttributes.conf`, which is
 the file the panel is actually built from — so if a row here disagrees with
 your game, the game is right and this page is stale. Tell us.
 
+Identity has no rows in the panel. Its settings are a file on the server and
+a screen in Game Master; they are at the [bottom of this page](#identity).
+
 ## How to read it
 
 **Every row is live.** These are not startup options. Drag a slider mid-session
@@ -262,3 +265,53 @@ Work down this list before reporting it:
 
 If none of those explain it, the log usually does — every part of the framework
 writes an `[MCF]` line when it does something.
+
+---
+
+# Identity
+
+[Identity](Module-Identity) is set up in three places, none of them the
+properties panel:
+
+- **`settings.json`** on the server — for the server owner, below.
+- **MCF Setup** in Game Master — parts, item rules, squads and roles, presets.
+  See [Identity](Module-Identity#mcf-setup).
+- **`MCF_Identity_SetupComponent`** on the game mode in the Workbench — the
+  same four parts and a preset to start from. See
+  [Identity](Module-Identity#in-the-workbench).
+
+## The server's settings file
+
+`$profile:MCF/identity/settings.json`, on the game server. It is written with
+these defaults the first time the server starts with Identity. Restart the
+server after changing it. A value that is not allowed is replaced by the
+nearest sensible one, with a `[MCF-ID] settings:` warning in the log.
+
+| Setting | What it does | Values | Default |
+|---|---|---|---|
+| **`profile`** | `milsim`: one character per player. `rp`: several characters per player. | `milsim`, `rp` | `milsim` |
+| **`maxCharacterSlots`** | How many characters a player may have. `0` means the profile's default: 1 for milsim, 3 for rp. Milsim is always 1. | 0 – 8 | `0` |
+| **`changeWhere`** | Where a player may change his character: on the deploy screens, at a personnel office, or only through the Game Master. There is no office to place yet, so use `deploy` or `gm`. | `deploy`, `office`, `gm` | `deploy` |
+| **`changeFace`** | Whether a player may change his face later. | `true`, `false` | `true` |
+| **`changeVoice`** | Whether a player may change his voice later. | `true`, `false` | `true` |
+| **`changeName`** | Whether a player may change his name after he first set it. | `true`, `false` | `false` |
+| **`changeCooldownHours`** | Hours between two changes of one character. `0` is no waiting time. | 0 – 8760 | `0` |
+| **`deployFlow`** | `identity`: Identity's own screens (character, then squad and kit) replace the game's welcome screen and side and squad choice; the deploy map stays for the spawn point. `vanilla`: the game's own screens, with the character screen over them and CHARACTER and KIT buttons on the deploy map — for a unit that keeps another deploy mod. | `identity`, `vanilla` | `identity` |
+| **`rejoin`** | What a returning player gets back. `persistent`: his body where he left it, with its gear, also after a server restart. `session`: the same while the server runs; after a restart he starts from the spawn map with his last kit. `none`: every join starts from the spawn map with his last kit. | `persistent`, `session`, `none` | `persistent` |
+| **`backendUrl`** | The address of your unit's [website](Website). Empty means no website. | an `http://` or `https://` address | empty |
+| **`backendKey`** | The key the website gave this server. The website is only used when both this and `backendUrl` are filled in. | text | empty |
+
+## The Workbench component
+
+`MCF_Identity_SetupComponent`, on the game mode entity. Optional; without it
+every part is on. The names are as the Workbench shows them.
+
+| Setting | What it does | Default |
+|---|---|---|
+| **Character Screen** | Players choose and dress up their character before the first spawn. Off: the character is made for them. | on |
+| **Squad Select** | Players choose their squad. Off: the roster and the Game Master place them; others go to their side's Reserves. | on |
+| **Role Select** | Players choose a free role in their squad. Off: they get the first free role. | on |
+| **Kit Editor** | Off: players spawn with their role kit or the side's loadout and cannot change it. | on |
+| **Preset File** | A saved preset carried in an addon: the `identity.json` of a preset folder. | — |
+| **Preset Name** | Or the name of a preset saved on this server. Used when no preset file is picked. | — |
+| **Preset Every Start** | Apply the preset on every start, throwing away what the Game Master changed. Off: only when the scenario has no setup of its own yet. | off |

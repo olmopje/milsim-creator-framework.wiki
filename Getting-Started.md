@@ -13,13 +13,14 @@
 
 ## Loading the mod
 
-This release is three addons:
+This release is four addons:
 
 | Addon | What it is |
 |---|---|
 | **Milsim Creator Framework - Core** | The shared layer. Every other module needs it. No gameplay of its own. |
 | **Milsim Creator Framework - Intelligence** | Intel objects, the operations board, the map board. |
 | **Milsim Creator Framework - AI** | Shouting, surrender, prisoners and conversations. |
+| **Milsim Creator Framework - Identity** | Characters that stay, squads and roles, the kit editor. New. |
 
 Subscribe to Core and the modules you want, then enable them for your scenario
 the same way as any other mod. On a dedicated server, list them in your server
@@ -41,6 +42,10 @@ That leaves you free to add only the things your mission actually uses: an
 operations board where players will walk past it, and intel objects where you
 want them found.
 
+With Identity loaded, players meet its character screen when they join, before
+they spawn. A Game Master sets up squads, roles and item rules live, from
+**MCF Setup** in the right-click menu. See [Identity](Module-Identity).
+
 ## Your first look
 
 Load any world, press Play, and you are in Game Master with MCF running. From
@@ -60,6 +65,8 @@ something:
 
 Reading those top to bottom is how you find where something stops.
 
+Identity writes its own lines, starting with `[MCF-ID]`.
+
 Anything that decides who may see what runs on the server only. If you are
 reading a client's log and seeing nothing, that is correct rather than broken.
 
@@ -68,4 +75,5 @@ Those lines are also the most useful thing you can attach to a bug report.
 ## Next
 
 [Your First Mission](Your-First-Mission), or straight to a module:
-[Core](Module-Core), [Intelligence](Module-Intelligence), [AI](Module-AI).
+[Core](Module-Core), [Intelligence](Module-Intelligence), [AI](Module-AI),
+[Identity](Module-Identity).
