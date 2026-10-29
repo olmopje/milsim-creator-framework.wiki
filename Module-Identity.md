@@ -12,6 +12,23 @@ and save that whole setup to use again in another scenario.
 > **Identity is new.** It works and it is being played, but it has had less
 > testing than the other modules. Expect rough edges, and tell us what you find.
 
+## Identity and the website
+
+Identity works on its own. Add the optional **MCF website** and you also get:
+
+- **Player profiles.** Every player can look up their characters and their
+  service record (time played, deployments, kills, deaths, shots and more) in a
+  browser.
+- **Squads, roles and item rules from a browser.** A Game Master can set up the
+  squads, roles, item rules and setup of a server on the site, per scenario,
+  and save them as presets. The game server picks the changes up by itself
+  (about every two minutes, or at once with **SYNC NOW** in MCF Setup).
+- **Both ways.** What a Game Master changes in game goes back to the site too.
+
+The game server talks to the website on its own, so it also works on a rented
+game server. How to install the site and connect a server:
+**[Website](Website)**.
+
 ---
 
 # For players
@@ -255,6 +272,18 @@ All of them, with their defaults, are on the
 
 A value that makes no sense is not a crash: the server uses the nearest sensible
 value and says so in its log, on a line starting with `[MCF-ID] settings:`.
+
+## Connecting the website
+
+Two lines in the same `settings.json` connect the server to an
+[MCF website](Website):
+
+- `backendUrl` — the address of your site, for example `https://mcf.example.org`
+- `backendKey` — the key the site shows when you add the server on its
+  **Admin** page
+
+Restart the server. In its log you should see a line starting with
+`[MCF-ID] website: true`. The full steps are on the [Website](Website#connecting-the-game-server) page.
 
 ## Where it is saved
 
