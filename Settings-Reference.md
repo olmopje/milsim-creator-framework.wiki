@@ -298,8 +298,22 @@ nearest sensible one, with a `[MCF-ID] settings:` warning in the log.
 | **`changeCooldownHours`** | Hours between two changes of one character. `0` is no waiting time. | 0 – 8760 | `0` |
 | **`deployFlow`** | `identity`: Identity's own screens (character, then squad and kit) replace the game's welcome screen and side and squad choice; the deploy map stays for the spawn point. `vanilla`: the game's own screens, with the character screen over them and CHARACTER and KIT buttons on the deploy map — for a unit that keeps another deploy mod. | `identity`, `vanilla` | `identity` |
 | **`rejoin`** | What a returning player gets back. `persistent`: his body where he left it, with its gear, also after a server restart. `session`: the same while the server runs; after a restart he starts from the spawn map with his last kit. `none`: every join starts from the spawn map with his last kit. | `persistent`, `session`, `none` | `persistent` |
+
+## The website connection
+
+`$profile:MCF/core/website.json`, on the game server. It belongs to **Core**, so
+every module that talks to the [website](Website) uses the same two lines. It is
+written the first time the server starts with this version of Core. Restart the
+server after changing it.
+
+| Setting | What it does | Values | Default |
+|---|---|---|---|
 | **`backendUrl`** | The address of your unit's [website](Website). Empty means no website. | an `http://` or `https://` address | empty |
 | **`backendKey`** | The key the website gave this server. The website is only used when both this and `backendUrl` are filled in. | text | empty |
+
+Servers that set these two lines in Identity's `settings.json` before: the first
+start copies them into `website.json` for you, and Identity's old lines keep
+working until you move them (the log reminds you).
 
 ## The Workbench component
 

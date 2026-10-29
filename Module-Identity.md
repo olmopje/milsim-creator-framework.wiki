@@ -275,15 +275,16 @@ value and says so in its log, on a line starting with `[MCF-ID] settings:`.
 
 ## Connecting the website
 
-Two lines in the same `settings.json` connect the server to an
-[MCF website](Website):
+Two lines in Core's `$profile:MCF/core/website.json` connect the server to an
+[MCF website](Website) (servers that put them in Identity's `settings.json`
+before keep working: the first start copies them over):
 
 - `backendUrl` — the address of your site, for example `https://mcf.example.org`
 - `backendKey` — the key the site shows when you add the server on its
   **Admin** page
 
 Restart the server. In its log you should see a line starting with
-`[MCF-ID] website: true`. The full steps are on the [Website](Website#connecting-the-game-server) page.
+`[MCF] website: on`. The full steps are on the [Website](Website#connecting-the-game-server) page.
 
 ## Where it is saved
 

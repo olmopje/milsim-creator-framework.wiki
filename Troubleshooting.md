@@ -127,12 +127,12 @@ in the JSON, is replaced by the defaults, so keep a copy before you edit it.
 ## The website does not get anything
 
 1. **Both lines filled in?** `backendUrl` and `backendKey` in
-   `$profile:MCF/identity/settings.json` must both be set, and the address must
+   `$profile:MCF/core/website.json` must both be set, and the address must
    start with `http://` or `https://`. Restart the game server after changing
    them.
 2. **Read the log.** At start the server writes
-   `[MCF-ID] website: true (url '...', key ...)`. `false` means one of the two
-   lines is empty. Warnings with `website:` in them name the problem: an
+   `[MCF] website: on (...) -- settings from ...`. `off` means one of the two
+   lines is empty; "settings from" says which file they came from. Warnings with `website:` in them name the problem: an
    address that is not http(s), a refused key, a site that cannot be reached.
 3. **The key.** The site shows a server's key only once. If it is lost, an
    admin can make a **New key** for that server on the Admin page — the old one

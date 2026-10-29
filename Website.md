@@ -165,8 +165,8 @@ own installer.
 
 1. Sign in on the site and open **Admin**. Add a game server.
 2. The site shows the server's **key — only once**. Copy it.
-3. On the game server, open `$profile:MCF/identity/settings.json` and fill in
-   two lines:
+3. On the game server, open `$profile:MCF/core/website.json` and fill in
+   two lines (the file is made the first time the server starts with MCF Core):
 
    ```json
    "backendUrl": "https://your-site",
@@ -178,8 +178,11 @@ own installer.
 The game server's log then says:
 
 ```
-[MCF-ID] website: true (url 'https://your-site', key ...)
+[MCF] website: on (https://your-site) -- settings from ...
 ```
+
+Set it up before in Identity's `settings.json`? That still works: the first
+start copies the two lines into `website.json`.
 
 Leave both empty and the website is off — that is the default. See
 [Troubleshooting](Troubleshooting#the-website-does-not-get-anything) if nothing
