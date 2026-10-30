@@ -90,6 +90,11 @@ boots, gloves, vest, armour, backpack, binoculars, watch.
 
 - Pick a slot to see what may go in it. **The list only shows items you are
   allowed to carry**, so if something is missing, the item rules leave it out.
+- **SEARCH** finds an item by name. For loose items, the buttons under it filter
+  by kind (medical, ammo, grenades...). When the item rules let in other sides'
+  gear, **FROM** buttons appear next to the search: **All**, your own side, or
+  another side such as **CIV**. Items of another side show its name after the
+  weight.
 - **EDIT** on a weapon opens the weapon on its own. Its attachment points are
   marked on the weapon — sight, muzzle, underbarrel, bayonet, magazine — and
   the list only shows parts that actually fit.
@@ -180,6 +185,11 @@ name, and hand them to squads and roles.
 - A rule list starts as **allow all** or not.
 - Search for an item, then **allow** it, **deny** it, or clear it.
 - You can set a **limit**: how many of one item a player may carry.
+- **Where items come from.** Normally a player only gets his own side's gear.
+  On the website you can add other sides: for example **CIV, only jacket and
+  trousers**, so US players can dress as civilians in a survivor mode, or
+  **all sides** for a sandbox. The other rules still count: a denied item stays
+  denied, whichever side it comes from.
 
 A role's rules win over its squad's, and a squad's rules win over the server's.
 Players only see allowed items in the kit editor, and the server checks again
