@@ -117,4 +117,3 @@ delete one, or take a manual save with a name you choose.
   place
 - [AI](Module-AI) — making prisoners of the people you find, and talking to
   them
-- the Objectives module, once it ships — the trigger and logic nodes

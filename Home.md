@@ -5,9 +5,8 @@ story live in Game Master instead of scripting one beforehand. It does not
 depend on Scenario Framework, Ci5 or GME.
 
 > **It is on the Workshop, and it is early.** Search for *Milsim Creator
-> Framework*; there are four entries and you want Core plus whichever of the
-> others you are using. Expect rough edges and expect things to change
-> between versions.
+> Framework*; you want Core plus whichever of the modules below you are using.
+> Expect rough edges and expect things to change between versions.
 > [Getting Started](Getting-Started) has the loading instructions.
 
 ## What it does
@@ -26,17 +25,23 @@ do, into things that exist in the world and can be lost.
 
 | Module | What it gives you |
 |---|---|
-| [Core](Module-Core) | Storage that survives a restart, screens on world objects, the event layer. Intelligence needs it. |
+| [Core](Module-Core) | Storage that survives a restart, screens on world objects, the event layer. One options panel for every module, MCF tasks in the game's own task list, and item wear and weapon jams (off by default). Every other module needs it. |
 | [Intelligence](Module-Intelligence) | Intel you can pick up and carry, the operations board, a map board, and the Game Master tools to author and manage it all. |
-| [AI](Module-AI) | Shout at people and watch them decide. Restrain, escort and drive prisoners somewhere. Conversations with any character, gated on trust and fear. |
+| [AI](Module-AI) | Shout at people and watch them decide. Restrain, escort and drive prisoners somewhere. Conversations with any character, gated on trust and fear, from ready presets. |
 | [Identity](Module-Identity) | A character that stays yours: name, face, voice, papers and a service record. Squads, roles and role kits set up by the Game Master, a kit editor that only offers allowed items, and setups you can save and reuse. |
+| [Stealth](Module-Stealth) | Being seen takes time: the AI looks, investigates and gets alert before it fights. Stance, movement, light, noise and night count. New. |
 
-Identity can work with an optional [website](Website) for your unit, where
-players see their characters and stats and Game Masters edit squads and item
-rules.
-
-Core is a dependency; load it with any of the others. Nothing has to be placed in the world to switch them on — each
+Each module needs Core and nothing else. Core is a dependency; load it with any
+of the others. Nothing has to be placed in the world to switch them on — each
 attaches itself to whatever game mode your mission uses.
+
+An optional [website](Website) for your unit works with all of them: players
+see their characters and stats, Game Masters edit squads, item rules,
+conversations and settings.
+
+> **A few extra MCF modules exist** to test the MCF modules together on one
+> server. They are not meant for milsim use and are not documented here. Use
+> them at your own risk.
 
 ## Coming later
 
@@ -67,8 +72,10 @@ in Enfusion: a replication fault compiles perfectly and only fails when a
 second player is there.
 
 There is an automated test suite that runs inside a live session. The half that
-needs nobody connected runs as the world comes up and currently passes all 41
-of its checks. The other half waits for two players on two factions and is run
+needs nobody connected runs as the world comes up; on 2026-11-03, with every
+module loaded, 246 of its 256 checks passed, 9 were skipped because something
+they need was not there, and one failed -- an AI movement check of the
+unreleased Objectives module. The other half waits for two players on two factions and is run
 by hand; the last time it went round, one check failed — a device profile not
 reaching the second client within 16 seconds, which is a streaming problem
 rather than a logic one.
@@ -85,6 +92,11 @@ What is still open, said plainly:
   [AI](Module-AI) page.
 - **Identity and the website are new.** They work and are being played, but
   have had less testing than the rest. See [Identity](Module-Identity).
+- **Stealth is newer still.** It has been tested without players; its numbers
+  are first guesses. See [Stealth](Module-Stealth).
+- **Item wear, the new conversation window and the Edit person panel** were
+  tried by the author and have not yet been used by players on a public
+  server.
 - **Dropped intel objects do not respawn after a restart.** The board record
   survives; the physical document does not.
 

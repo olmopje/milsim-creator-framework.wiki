@@ -2,6 +2,54 @@
 
 Ordered roughly by how often each one actually happens.
 
+## The server will not start after an update
+
+Read the server log from the top for the first `SCRIPT (E)` line. Two causes
+this release:
+
+- **Core and AI were not updated together.** Since Core 0.0.41 and AI 0.0.17
+  the conversation actions live in Core. The new Core with the old AI 0.0.16
+  defines the same classes twice and does not compile. Update both, then
+  restart.
+- **A mix of old and new MCF modules.** A module can need something only the
+  newest Core has. Keep every MCF addon on its newest version.
+
+**A server only fetches a pinned version when it starts.** A running server
+keeps the builds it loaded. If your server config pins versions, change every
+MCF pin in one go and restart once, rather than one module at a time.
+
+## Items do not wear, weapons never jam
+
+Item wear is **off by default**. Switch it on in Game Master, in the mission's
+attributes under **Milsim Framework**: **[Items] Item wear**, and **Wear look**
+if items should also look worn. Or set `enabled` to `true` in
+`$profile:MCF/core/items/wear.json` and `wear_look.json`. Jams only happen
+while wear is on. The log says at start: `[MCF] weapon jams: on (...)`.
+
+## A website setting does nothing in game
+
+Only the [Stealth](Module-Stealth) settings page is read by the game so far;
+the other settings pages say *Not read by the game yet*. Stealth's arrive at
+the next sync round — up to two minutes, or at once with **SYNC NOW** in MCF
+Setup — and the server log says `[MCF-ST] settings: changed by website`.
+
+## Stealth: the AI still sees me at once
+
+Check the log for `[MCF-ST]` lines at start, and that **[Stealth] On** is
+ticked in the mission's attributes. AI from mods that bring their own
+behaviour, such as zombie mods, is only slowed down, not held back; the log
+says `fallback: ... own brain` for those. Being shot at, or shooting near a
+group, raises awareness at once — that is meant.
+
+## My modded class's fields are ignored
+
+For modders. A `modded class` of a vanilla class that carries attributes
+(`[BaseContainerProps(...)]`, `[EntityEditorProps(...)]`, title attributes)
+must repeat every one of them, character for character, above its own
+`class` line. Without them the class is no longer a config class, and every
+field of that type is silently dropped when the game loads — the log says
+`Unknown keyword/data` and nothing else happens. Read the vanilla declaration
+first and copy the attribute lines.
 ## "No properties" when I edit an MCF node in Game Master
 
 Script `[Attribute(...)]` fields are **prefab data**. Game Master's properties

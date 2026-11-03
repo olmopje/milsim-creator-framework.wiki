@@ -12,6 +12,7 @@
 - [Intelligence](Module-Intelligence)
 - [AI](Module-AI)
 - [Identity](Module-Identity)
+- [Stealth](Module-Stealth)
 
 **Guides**
 

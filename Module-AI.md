@@ -30,8 +30,8 @@ folder.
 
 A conversation is authored in Game Master rather than in the Workbench — see
 below — but it is stored in the module's library and travels with the mission.
-Nine worked examples ship with it, so the fastest way in is to open one and
-take it apart rather than start from an empty screen.
+Worked examples ship with it, and a new conversation always starts from a
+preset, so you never begin with an empty screen.
 
 ## In Game Master
 
@@ -79,11 +79,15 @@ prisoner can be driven back to base instead of only as far as he can walk.
 tying them there is not a thing the module offers, because the animation is
 drawn from behind and it would read as a bug.
 
+**Only AI people give up.** A player's character is never put into the
+surrender system, whatever is shouted at him.
+
 ### Talking to them
 
-Right-click a character and give them a conversation. Give them a second one
-for after they have been subdued, and questioning a prisoner is a different
-conversation from stopping him in the street.
+Right-click a character and choose **Edit person**, or set **[Person] Talks
+like** in his properties. Give him a second conversation in **Talks like when
+subdued**, and questioning a prisoner is a different conversation from
+stopping him in the street.
 
 Two numbers on each person decide what they will say:
 
@@ -97,35 +101,51 @@ to himself, without anybody writing a special case for either.
 Replies can also set flags and read them back, which is how a conversation
 remembers what was already said.
 
+### What the player sees
+
+The conversation opens in one panel at the bottom of the screen: a portrait
+box with the first letter of his name, his name, and a line with his job, his
+side and his place. Under it is what he is saying now, written out as he
+speaks, and then your replies, numbered.
+
+| Key | What it does |
+|---|---|
+| **1** to **5** | Pick a reply |
+| **Space** | Show the whole line now |
+| **Esc** | Finish the line; press again to leave |
+
+On a gamepad the right stick moves the pointer, and select and back are the
+game's own buttons.
+
+**A locked reply says why.** It stays in the list, greyed, with a short reason
+on it — *he does not trust you enough*, or whatever the author or another mod
+wrote. The server refuses a locked reply even if a client sends it anyway.
+
+Players who would rather read at once set **Conversation text** to *All at
+once* in their own options panel (the gear button in the inventory). The
+default is *Letter by letter*.
+
 ### Writing one
 
-The editor is one screen, read left to right.
+**Start from a preset.** Pick a ready conversation and change only what you
+need: **Villager**, **Guard or checkpoint**, or **Empty**. Other modules can
+add their own, and they only show when that module runs — with
+[Intelligence](Module-Intelligence) loaded there is an **Informant**, who hands
+over a piece of intel once he trusts you. **Save as preset** keeps any
+conversation of yours for the next person.
 
-Down the **left** is the person himself: who he is, where he belongs, and who he
-knows. Those are the facts a line can ask for, and they stay in front of you
-while you write the line that uses them.
+The **Edit person** panel has three parts. On the left, the **steps** the
+conversation can be at. In the middle, what he says at the step you picked,
+its answers, and warnings about anything that would never be reached. On the
+right, the answer you selected, written as sentences: *then go to*, *and
+also*, *only show if*, *if not*, *the person feels*.
 
-In the **middle** is the conversation: the steps he can be at, and under them
-the replies to the step you have picked. Each step says how many replies it has
-and where they lead, so you can see the shape without opening every one. A step
-that no reply leads to says so, because otherwise it reads correctly, saves, and
-is simply never shown to anybody.
+**Try it** plays the conversation the way a player would see it, with a trust
+and fear you choose. Nothing runs and nothing is saved.
 
-On the **right** is whatever you have selected: what he says at that step, then
-the reply -- what you say, where it leads, and two groups under it. *Only if*
-decides whether the reply is offered at all; *and then* is what picking it does.
-Nothing is folded away behind a button, because a reply that quietly needs trust
-40 is the thing you want to notice.
-
-Every list in the screen shows three rows and a **MORE** row that says what is
-waiting. The buildings near somebody carry the village they are in and a bearing
-from him -- `House in Montignac 3 NE` -- so twelve houses are twelve places you
-can tell apart rather than twelve rows saying "House".
-
-A sentence longer than its box is repeated underneath it, wrapped, so you can
-read the whole of what the player will hear.
-
-A line can name things the person actually **is** rather than things you typed:
+**Person details** opens the person himself: who he is, where he belongs, and
+who he knows. A line can name things the person actually **is** rather than
+things you typed:
 
 | Tag | Becomes |
 |---|---|
@@ -138,6 +158,14 @@ A line can name things the person actually **is** rather than things you typed:
 
 A tie that does not exist falls back to whatever you wrote after it, so a line
 about somebody's brother still reads when he has not got one.
+
+Bigger changes are easier on the [website](Website#conversations): the same
+conversations, with a plain-sentence editor, warnings and Try it.
+
+**Other mods can hook in.** A reply can run another mod's code, be shown only
+when another mod allows it, and other mods can add answers to a person's
+conversation without changing it. The names they register appear on the
+website as drop-downs.
 
 ### Faces
 
@@ -180,7 +208,12 @@ Turn it on if you want to see where it is going. Do not build a mission on it.
 - **A commander cannot hand a prisoner to somebody else.** Orders are given by
   whoever is standing there.
 - **The village layer is alpha.** See above.
+- **No portrait picture in the conversation window yet**, only the first
+  letter of the name.
+- **The conversation window and the Edit person panel are new.** The author
+  has used them; players on a public server have not yet.
 
 ## Requirements
 
-[Core](Module-Core). Load both.
+[Core](Module-Core), and only Core. Update the two together: since AI 0.0.17
+and Core 0.0.41 the new Core and an older AI do not load side by side.

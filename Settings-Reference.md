@@ -1,14 +1,14 @@
 # Settings reference
 
 Every row MCF adds to the Game Master properties panel, what it does, what it
-will accept and what it starts at. Seventy-nine of them.
+will accept and what it starts at. After them, the settings files a server
+owner edits: [Core's](#core-settings-files), [Stealth's](#stealth-settings-file) and
+[Identity's](#identity).
 
-Generated from `MCF_Core/Configs/Editor/MCF_EditorAttributes.conf`, which is
-the file the panel is actually built from — so if a row here disagrees with
+Generated from the attribute files the panel is actually built from
+(`MCF_EditorAttributes.conf` in Core, `MCF_StealthAttributes.conf` in Stealth) — so if a row here disagrees with
 your game, the game is right and this page is stale. Tell us.
 
-Identity has no rows in the panel. Its settings are a file on the server and
-a screen in Game Master; they are at the [bottom of this page](#identity).
 
 ## How to read it
 
@@ -19,12 +19,11 @@ new number. Nothing needs restarting and nothing needs re-placing.
 **Two kinds of row, in two places.**
 
 *World settings* apply to the whole mission. Open the Game Master menu, choose
-the world attributes, and find the **Milsim Framework** section. Forty-three
-rows.
+the world attributes, and find the **Milsim Framework** section.
 
 *Object settings* belong to one thing and appear only while that thing is
-selected. Click a person, a laptop, a board, and its rows are in the
-properties panel with everything else. Thirty-six rows.
+selected. Click a person, a laptop, a board, a trigger, and its rows are in the
+properties panel with everything else.
 
 **The tag in front of the name is the group, not the module.** `[Shouting]`,
 `[Person]`, `[Map board]`. It used to name the addon the code lived in, which
@@ -39,7 +38,7 @@ vanilla sense — it is this module's own scale, 0 to 100.
 
 # World settings
 
-Forty-three rows, under **Milsim Framework** in the world attributes. Start
+Under **Milsim Framework** in the world attributes. Start
 with **Preset**, then argue with the individual numbers.
 
 ### Preset
@@ -146,11 +145,34 @@ with **Preset**, then argue with the individual numbers.
 | **People walk their day** | ALPHA -- this layer is not finished and ships switched off. People with a house and a routine go where the hour says, whether or not anybody is there to see it. Out of sight this is a position on a record moving at walking pace, not a simulated character; close enough to be watched, the engine takes over and walks the body. What is still wrong: people reach for things they then do nothing with, and the pauses between one task and the next are not smooth. Nothing here breaks a mission -- it is turned off because it does not look right yet, not because it is dangerous. Off, everybody stands where the terrain put them. | on / off | — |
 | **How far a player reaches** | Inside this, a person's body is the truth and the record follows it. Outside it, the record is the truth and there may be no body at all. Too small and a man jumps as somebody walks up to him; too large and the engine is asked to walk people nobody can see, which is the cost this whole layer exists to avoid. | 50 – 2000 m | — |
 | **People do something where they arrive** | A man who has reached his stop settles into a pose that fits what he came to do, and at his work he uses his hands: taking something off the ground, swinging a tool at it, putting it up. He moves to another spot at the same building every twenty seconds to a minute and a half -- his own rhythm, the same every day -- so a workplace is somewhere he works rather than a mark he stands on. Off, everybody who arrives stands to attention. Standing at a spot holds him still, but anything happening near him breaks it at once, so a village like this still reacts to being shot at. | on / off | — |
+### Items
+
+Item condition belongs to [Core](Module-Core). All three rows are saved to the
+server's settings files and take effect at once.
+
+| Setting | What it does | Range | Default |
+|---|---|---|---|
+| **Item wear** | Shooting, hours worn, hits and explosions wear a player's items down. A broken weapon empties its chamber, broken armour lets more through, a worn jacket, vest or pack holds less. | on / off | off |
+| **Wear look** | Worn items look worn: dust and rust on the metal parts, the same for everybody nearby. | on / off | off |
+| **Weapon jams** | Worn weapons can jam, from 50 % condition and often below 25 %. Reload to clear. Only while Item wear is on. | on / off | on |
+
+### Stealth
+
+From [Stealth](Module-Stealth), when it is loaded. Saved to its settings file,
+and taken into account at once.
+
+| Setting | What it does | Range | Default |
+|---|---|---|---|
+| **On** | Off is the game's own AI, as without the module. | on / off | on |
+| **AI sight** | Multiplies how well the AI sees players. | 0 – 3 | 1 |
+| **AI hearing** | Multiplies how well the AI hears players. | 0 – 3 | 1 |
+| **Night visibility** | How much easier a player is to see at full night than the game alone would make it. | 0.5 – 5 | 1.8 |
+
 ---
 
 # Object settings
 
-Thirty-six rows that appear when the thing they belong to is selected. There
+Rows that appear when the thing they belong to is selected. There
 is nothing to switch on: put an MCF prop or any character in the world and its
 rows are there.
 
@@ -164,8 +186,8 @@ than replacing them.
 | Setting | What it does | Range | Default |
 |---|---|---|---|
 | **Preset: what kind of man this is** | Fills in this person's six subdue numbers at once. Drag any of them afterwards; nothing here locks anything. | • -- leave it as it is --<br>• As authored -- their own numbers, the mission's multipliers<br>• Villager -- lives here, wants no part of it<br>• Conscript -- issued a rifle six weeks ago<br>• Brave -- will not be the first to put his hands up<br>• Hardened -- has done this before and it shows<br>• Fanatic -- will not be talked down, and will not change his mind<br>• Jumpy -- breaks quickly and stays broken<br>• Loyal -- steady, and his mind is already made up about you | — |
-| **Conversation** | Which conversation this person runs, by position in Configs/Dialogue/MCF_Conversations.conf. 0 means they stay silent. | 0 – 20 | — |
-| **Conversation once subdued** | Which conversation this person runs once they have been subdued. 0 means they say nothing when questioned. | 0 – 20 | — |
+| **Talks like** | Which conversation this person runs. Each entry shows how it opens and what it does. Silent: they say nothing. | a list of the conversations | — |
+| **Talks like when subdued** | Which conversation this person runs once they have been subdued. Silent: they say nothing when questioned. | a list of the conversations | — |
 | **Captive state** | 0 free, 1 complying at gunpoint, 2 restrained. Set it to stage a scene as already captured, or to undo a subdue. | 0 – 2 | — |
 | **Restraint pose** | How a restrained person stands. 1 is hands clasped behind the back, 2 is arms crossed in front, 3 is hands up -- MCF's own clip. | 1 – 3 | — |
 | **Trust** | How far this person trusts the players. Low trust closes off the replies that matter. | 0 – 100 | — |
@@ -265,6 +287,29 @@ Work down this list before reporting it:
 
 If none of those explain it, the log usually does — every part of the framework
 writes an `[MCF]` line when it does something.
+
+---
+
+# Core settings files
+
+All on the game server, under `$profile:MCF/core/`. Each is written with its
+defaults the first time the server starts with this version of Core. The
+website connection is read when a mission starts; restart after changing it.
+
+| File | What it holds |
+|---|---|
+| `website.json` | The [website](Website) connection, `backendUrl` and `backendKey`. See [The website connection](#the-website-connection) below. |
+| `items/wear.json` | Item wear: `enabled` (default `false`), `jamWeapons` (`true`), and how fast each kind of item wears. The **[Items] Item wear** and **Weapon jams** rows write it. |
+| `items/wear_look.json` | The worn look: `enabled` (default `false`), how far it is drawn, where dust and rust start. The **[Items] Wear look** row writes it. |
+| `items/death.json` | Death and respawn. `mode` `auto` (the default) keeps vanilla respawn unless a module asks for its own. |
+| `items/ledger.txt`, `items/respawn.json` | Kept by the server: each item's condition, and gear waiting for a respawn. Do not edit. |
+| `options/` | Each player's choices from the options panel. |
+
+# Stealth settings file
+
+`$profile:MCF/stealth/settings.json`, with every key on the
+[Stealth](Module-Stealth#settings-for-server-owners) page. The four rows above
+write the same file, and so does the website's Stealth settings page.
 
 ---
 

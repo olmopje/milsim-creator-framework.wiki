@@ -75,8 +75,9 @@ character. The new one starts fresh: its own kits, its own squad and kit step.
 
 Every character also has a **service number** and a **service record**: time
 played, time deployed, kills, deaths, distance travelled, wounded treated, time
-in each squad and as a leader. The record is kept by the server. If your unit
-runs the [website](Website), you can read it there.
+in each squad and as a leader. Kills and deaths are also broken down by kind,
+faction and side. The record is kept by the server. If your unit runs the
+[website](Website), you can read it there.
 
 ## Squad and kit
 
@@ -112,6 +113,9 @@ valid kit.
 The server checks the kit again when you spawn. Anything you are not allowed
 to carry is taken out, and a message tells you what was removed.
 
+**A weapon's fixed magazine stays with the weapon** — a shotgun's tube, for
+example. It is never counted against a kit and never taken out.
+
 **Your radio is tuned to your squad's channel** when you spawn, also when the
 radio came with your kit.
 
@@ -121,6 +125,13 @@ What happens when you rejoin depends on the server (see `rejoin` under
 [Settings](#settings-for-server-owners)): you may get your body back where you
 left it with its gear, only while the server keeps running, or you start from
 the spawn map each time.
+
+**The squad and kit screen is for a character's first spawn in a scenario.**
+After that, while he still has his side and squad, he goes straight to the
+spawn map with his last kit; **SQUAD & KIT** on the map opens it again. If
+another module brings a character back after his death with the gear he died
+in, he skips the screen, and no kit is handed out over that gear. Without such a
+module, death and respawn are the game's own.
 
 ## With a controller
 

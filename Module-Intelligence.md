@@ -1,6 +1,6 @@
 # Intelligence
 
-`MCF_Intelligence`. Requires Core. Nothing to place to switch it on — it attaches itself to whatever game mode the mission uses, the same way Core does.
+`MCF_Intelligence`. Requires Core, and only Core. Nothing to place to switch it on — it attaches itself to whatever game mode the mission uses, the same way Core does.
 
 Two things that turn out to be the same thing: intel as objects players carry
 around, and an operations board where a commander turns what they brought back
@@ -71,11 +71,6 @@ somebody who joins an hour later. The server holds it.
 ### Intel Source
 
 A logic node with no mesh. It listens for an event and produces intel.
-
-> **Needs the Objectives module, which has not shipped yet.** Intel Source is
-> driven by an event, and nothing in this release publishes one. It is
-> documented here because it is part of Intelligence and will start working the
-> day Objectives is released.
 
 | Setting | What it does |
 |---|---|
@@ -193,16 +188,15 @@ Intel objects pick up these rows in the properties panel:
 
 | Setting | On what |
 |---|---|
-| Read range, fade, refresh rate, sharpness | Anything with a screen |
+| Read range, fade, redraw rate, sharpness | Anything with a screen |
 | Object size | Anything with a screen |
 | Lid open | Laptops |
-| Secured, difficulty | Anything with a lock |
+| Locked, break-in difficulty | Anything with a lock |
 | Markers, only markers placed at a board, marker size, grid | The map board |
 | Board use range | The operations board |
-| Who may write orders | The operations board |
-| Open permissions | The operations board |
-| Accepted orders in HUD | The operations board |
-| Show closed orders | The operations board |
+| Who may write orders: everyone, or the lowest rank | The operations board |
+| Accepted orders reach the task list | The operations board |
+| Keep closed orders on the sheet | The operations board |
 | A group leader accepts for his group | The operations board |
 | Orders carry over to the next mission | The operations board |
 | Source mode, fire once | Intel Source nodes |
@@ -286,9 +280,12 @@ it is set.
 
 ### In Arma's own task list
 
-If accepted orders in HUD is on, an accepted order also appears in Arma
-Reforger's own task list, with its marker on the map, and goes green when the
-commander completes it.
+If **[Orders] Accepted orders reach the task list** is on, an accepted order
+also appears in Arma Reforger's own task list, with its marker on the map, and
+goes green when the commander completes it. Since Intelligence 0.0.50 that goes
+through [Core](Module-Core)'s task mirror, the same one other modules use, so
+every MCF task looks and behaves the same in the list. Only the player who
+accepted the order sees it there.
 
 The board is the paperwork — five paragraphs, a state, an author, a back brief,
 a record that outlives the session. The task system is the HUD entry and the
@@ -391,6 +388,25 @@ re-configured every night.
 
 Dropped intel objects do not respawn after a restart. The board record survives;
 the physical document in the world does not.
+
+### Intel in conversations
+
+With [AI](Module-AI) loaded as well, a person can hand intel over in a
+conversation. Intelligence registers three conversation actions with Core, and
+a conversation's reply can use them:
+
+| Name | Kind | What it does |
+|---|---|---|
+| `intel.give` | action | Logs a record on the player's side's board: `heading=`, and optionally `body=`, `source=` (default *Told in confidence*), `time=`. If the side already holds it, the person says so. |
+| `intel.take` | action | Takes a record back from the side's board, by `heading=` or `id=`. |
+| `intel.carries` | gate | Shows the reply only if the player's side holds that record, by `heading=` or `id=`. |
+
+Headings are matched without regard to capitals. AI then also offers the
+**Informant** preset, a person who gives a record once he trusts you enough
+(trust 40). Without Intelligence the preset is not offered.
+
+Intelligence does not need AI for anything else: without it, nothing calls
+these actions and the rest works as before.
 
 ## Known gaps
 
