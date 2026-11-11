@@ -7,9 +7,9 @@ sends characters and squads, [AI](Module-AI) conversations,
 its settings. You do not need it: every module works fully without one, and
 nothing is lost by leaving it out.
 
-This page describes version **0.7.3**.
+This page describes version **0.7.4**.
 
-> **Coming from 0.7.2 or older?** 0.7.3 is signed with a new key, so **Admin > Updates** cannot fetch it. Install 0.7.3 by hand once (FTP: upload `mcf-web-ftp-0.7.3.zip` over your `mcf/` folder; Windows: run `install-mcf-web.ps1` again on the same folder). Config and data stay. Update the game mods too.
+> **Coming from 0.7.2 or older?** 0.7.3 and later are signed with a new key, so **Admin > Updates** cannot fetch it. Install the newest version by hand once (FTP: upload `mcf-web-ftp-<version>.zip` over your `mcf/` folder; Windows: run `install-mcf-web.ps1` again on the same folder). Config and data stay. Update the game mods too.
 
 > **The website is new.** It works, but it has had less testing than the game
 > modules.
@@ -159,8 +159,8 @@ for you.
 Everything is on the
 **[Releases page](https://github.com/olmopje/milsim-creator-framework/releases)**
 of the MCF repository. Website releases are tagged `web-v<version>`, for example
-`web-v0.7.3`. Each release has the installers, the site itself, and a
-signature for every file. The commands below name 0.7.3; put in the newest
+`web-v0.7.4`. Each release has the installers, the site itself, and a
+signature for every file. The commands below name 0.7.4; put in the newest
 version from the Releases page.
 
 ## Three ways to install
@@ -176,7 +176,7 @@ version from the Releases page.
 Open **PowerShell as Administrator** and run:
 
 ```powershell
-irm https://github.com/olmopje/milsim-creator-framework/releases/download/web-v0.7.3/install-mcf-web.ps1 | iex
+irm https://github.com/olmopje/milsim-creator-framework/releases/download/web-v0.7.4/install-mcf-web.ps1 | iex
 ```
 
 It downloads and sets up everything the site needs — PHP, a web server, the
@@ -186,7 +186,7 @@ themselves. At the end it prints the site's address and the admin login.
 To pass options, download the script first and then run it:
 
 ```powershell
-irm https://github.com/olmopje/milsim-creator-framework/releases/download/web-v0.7.3/install-mcf-web.ps1 -OutFile install-mcf-web.ps1
+irm https://github.com/olmopje/milsim-creator-framework/releases/download/web-v0.7.4/install-mcf-web.ps1 -OutFile install-mcf-web.ps1
 powershell -ExecutionPolicy Bypass -File .\install-mcf-web.ps1 -AdminUser yourname -Domain mcf.example.org
 ```
 
